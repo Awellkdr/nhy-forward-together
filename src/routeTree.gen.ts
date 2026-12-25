@@ -10,33 +10,249 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BrandsRouteImport } from './routes/brands'
+import { Route as BusinessesRouteImport } from './routes/businesses'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InvestmentsRouteImport } from './routes/investments'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as PartnershipsRouteImport } from './routes/partnerships'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as BusinessesIndexRouteImport } from './routes/businesses.index'
+import { Route as BusinessesBeautyRouteImport } from './routes/businesses.beauty'
+import { Route as BusinessesCateringRouteImport } from './routes/businesses.catering'
+import { Route as BusinessesDistributionRouteImport } from './routes/businesses.distribution'
+import { Route as BusinessesHealthcareRouteImport } from './routes/businesses.healthcare'
+import { Route as BusinessesHospitalityRouteImport } from './routes/businesses.hospitality'
+import { Route as BusinessesTravelRetailRouteImport } from './routes/businesses.travel-retail'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsRoute = BrandsRouteImport.update({
+  id: '/brands',
+  path: '/brands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessesRoute = BusinessesRouteImport.update({
+  id: '/businesses',
+  path: '/businesses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestmentsRoute = InvestmentsRouteImport.update({
+  id: '/investments',
+  path: '/investments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnershipsRoute = PartnershipsRouteImport.update({
+  id: '/partnerships',
+  path: '/partnerships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessesIndexRoute = BusinessesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BusinessesRoute,
+} as any)
+const BusinessesBeautyRoute = BusinessesBeautyRouteImport.update({
+  id: '/beauty',
+  path: '/beauty',
+  getParentRoute: () => BusinessesRoute,
+} as any)
+const BusinessesCateringRoute = BusinessesCateringRouteImport.update({
+  id: '/catering',
+  path: '/catering',
+  getParentRoute: () => BusinessesRoute,
+} as any)
+const BusinessesDistributionRoute = BusinessesDistributionRouteImport.update({
+  id: '/distribution',
+  path: '/distribution',
+  getParentRoute: () => BusinessesRoute,
+} as any)
+const BusinessesHealthcareRoute = BusinessesHealthcareRouteImport.update({
+  id: '/healthcare',
+  path: '/healthcare',
+  getParentRoute: () => BusinessesRoute,
+} as any)
+const BusinessesHospitalityRoute = BusinessesHospitalityRouteImport.update({
+  id: '/hospitality',
+  path: '/hospitality',
+  getParentRoute: () => BusinessesRoute,
+} as any)
+const BusinessesTravelRetailRoute = BusinessesTravelRetailRouteImport.update({
+  id: '/travel-retail',
+  path: '/travel-retail',
+  getParentRoute: () => BusinessesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brands': typeof BrandsRoute
+  '/businesses': typeof BusinessesRouteWithChildren
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/investments': typeof InvestmentsRoute
+  '/news': typeof NewsRoute
+  '/partnerships': typeof PartnershipsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/businesses/beauty': typeof BusinessesBeautyRoute
+  '/businesses/catering': typeof BusinessesCateringRoute
+  '/businesses/distribution': typeof BusinessesDistributionRoute
+  '/businesses/healthcare': typeof BusinessesHealthcareRoute
+  '/businesses/hospitality': typeof BusinessesHospitalityRoute
+  '/businesses/travel-retail': typeof BusinessesTravelRetailRoute
+  '/businesses/': typeof BusinessesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brands': typeof BrandsRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/investments': typeof InvestmentsRoute
+  '/news': typeof NewsRoute
+  '/partnerships': typeof PartnershipsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/businesses/beauty': typeof BusinessesBeautyRoute
+  '/businesses/catering': typeof BusinessesCateringRoute
+  '/businesses/distribution': typeof BusinessesDistributionRoute
+  '/businesses/healthcare': typeof BusinessesHealthcareRoute
+  '/businesses/hospitality': typeof BusinessesHospitalityRoute
+  '/businesses/travel-retail': typeof BusinessesTravelRetailRoute
+  '/businesses': typeof BusinessesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brands': typeof BrandsRoute
+  '/businesses': typeof BusinessesRouteWithChildren
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/investments': typeof InvestmentsRoute
+  '/news': typeof NewsRoute
+  '/partnerships': typeof PartnershipsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/businesses/beauty': typeof BusinessesBeautyRoute
+  '/businesses/catering': typeof BusinessesCateringRoute
+  '/businesses/distribution': typeof BusinessesDistributionRoute
+  '/businesses/healthcare': typeof BusinessesHealthcareRoute
+  '/businesses/hospitality': typeof BusinessesHospitalityRoute
+  '/businesses/travel-retail': typeof BusinessesTravelRetailRoute
+  '/businesses/': typeof BusinessesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/brands'
+    | '/businesses'
+    | '/careers'
+    | '/contact'
+    | '/investments'
+    | '/news'
+    | '/partnerships'
+    | '/privacy'
+    | '/terms'
+    | '/businesses/beauty'
+    | '/businesses/catering'
+    | '/businesses/distribution'
+    | '/businesses/healthcare'
+    | '/businesses/hospitality'
+    | '/businesses/travel-retail'
+    | '/businesses/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/brands'
+    | '/careers'
+    | '/contact'
+    | '/investments'
+    | '/news'
+    | '/partnerships'
+    | '/privacy'
+    | '/terms'
+    | '/businesses/beauty'
+    | '/businesses/catering'
+    | '/businesses/distribution'
+    | '/businesses/healthcare'
+    | '/businesses/hospitality'
+    | '/businesses/travel-retail'
+    | '/businesses'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/brands'
+    | '/businesses'
+    | '/careers'
+    | '/contact'
+    | '/investments'
+    | '/news'
+    | '/partnerships'
+    | '/privacy'
+    | '/terms'
+    | '/businesses/beauty'
+    | '/businesses/catering'
+    | '/businesses/distribution'
+    | '/businesses/healthcare'
+    | '/businesses/hospitality'
+    | '/businesses/travel-retail'
+    | '/businesses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BrandsRoute: typeof BrandsRoute
+  BusinessesRoute: typeof BusinessesRouteWithChildren
+  CareersRoute: typeof CareersRoute
+  ContactRoute: typeof ContactRoute
+  InvestmentsRoute: typeof InvestmentsRoute
+  NewsRoute: typeof NewsRoute
+  PartnershipsRoute: typeof PartnershipsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +264,164 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands': {
+      id: '/brands'
+      path: '/brands'
+      fullPath: '/brands'
+      preLoaderRoute: typeof BrandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/businesses': {
+      id: '/businesses'
+      path: '/businesses'
+      fullPath: '/businesses'
+      preLoaderRoute: typeof BusinessesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investments': {
+      id: '/investments'
+      path: '/investments'
+      fullPath: '/investments'
+      preLoaderRoute: typeof InvestmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partnerships': {
+      id: '/partnerships'
+      path: '/partnerships'
+      fullPath: '/partnerships'
+      preLoaderRoute: typeof PartnershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/businesses/': {
+      id: '/businesses/'
+      path: '/'
+      fullPath: '/businesses/'
+      preLoaderRoute: typeof BusinessesIndexRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
+    '/businesses/beauty': {
+      id: '/businesses/beauty'
+      path: '/beauty'
+      fullPath: '/businesses/beauty'
+      preLoaderRoute: typeof BusinessesBeautyRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
+    '/businesses/catering': {
+      id: '/businesses/catering'
+      path: '/catering'
+      fullPath: '/businesses/catering'
+      preLoaderRoute: typeof BusinessesCateringRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
+    '/businesses/distribution': {
+      id: '/businesses/distribution'
+      path: '/distribution'
+      fullPath: '/businesses/distribution'
+      preLoaderRoute: typeof BusinessesDistributionRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
+    '/businesses/healthcare': {
+      id: '/businesses/healthcare'
+      path: '/healthcare'
+      fullPath: '/businesses/healthcare'
+      preLoaderRoute: typeof BusinessesHealthcareRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
+    '/businesses/hospitality': {
+      id: '/businesses/hospitality'
+      path: '/hospitality'
+      fullPath: '/businesses/hospitality'
+      preLoaderRoute: typeof BusinessesHospitalityRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
+    '/businesses/travel-retail': {
+      id: '/businesses/travel-retail'
+      path: '/travel-retail'
+      fullPath: '/businesses/travel-retail'
+      preLoaderRoute: typeof BusinessesTravelRetailRouteImport
+      parentRoute: typeof BusinessesRoute
+    }
   }
 }
 
+interface BusinessesRouteChildren {
+  BusinessesBeautyRoute: typeof BusinessesBeautyRoute
+  BusinessesCateringRoute: typeof BusinessesCateringRoute
+  BusinessesDistributionRoute: typeof BusinessesDistributionRoute
+  BusinessesHealthcareRoute: typeof BusinessesHealthcareRoute
+  BusinessesHospitalityRoute: typeof BusinessesHospitalityRoute
+  BusinessesTravelRetailRoute: typeof BusinessesTravelRetailRoute
+  BusinessesIndexRoute: typeof BusinessesIndexRoute
+}
+
+const BusinessesRouteChildren: BusinessesRouteChildren = {
+  BusinessesBeautyRoute: BusinessesBeautyRoute,
+  BusinessesCateringRoute: BusinessesCateringRoute,
+  BusinessesDistributionRoute: BusinessesDistributionRoute,
+  BusinessesHealthcareRoute: BusinessesHealthcareRoute,
+  BusinessesHospitalityRoute: BusinessesHospitalityRoute,
+  BusinessesTravelRetailRoute: BusinessesTravelRetailRoute,
+  BusinessesIndexRoute: BusinessesIndexRoute,
+}
+
+const BusinessesRouteWithChildren = BusinessesRoute._addFileChildren(
+  BusinessesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BrandsRoute: BrandsRoute,
+  BusinessesRoute: BusinessesRouteWithChildren,
+  CareersRoute: CareersRoute,
+  ContactRoute: ContactRoute,
+  InvestmentsRoute: InvestmentsRoute,
+  NewsRoute: NewsRoute,
+  PartnershipsRoute: PartnershipsRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

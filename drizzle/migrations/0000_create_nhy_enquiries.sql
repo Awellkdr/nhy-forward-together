@@ -1,0 +1,12 @@
+CREATE TABLE public.contact_submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), name text NOT NULL, email text NOT NULL, phone text NOT NULL DEFAULT '', organization text NOT NULL DEFAULT '', topic text NOT NULL, message text NOT NULL);
+GRANT ALL ON public.contact_submissions TO service_role;
+ALTER TABLE public.contact_submissions ENABLE ROW LEVEL SECURITY;
+CREATE INDEX contact_submissions_created_at_idx ON public.contact_submissions(created_at DESC);
+CREATE TABLE public.partnership_submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), name text NOT NULL, email text NOT NULL, organization text NOT NULL, country text NOT NULL, job_title text NOT NULL DEFAULT '', website text NOT NULL DEFAULT '', partnership_type text NOT NULL, message text NOT NULL);
+GRANT ALL ON public.partnership_submissions TO service_role;
+ALTER TABLE public.partnership_submissions ENABLE ROW LEVEL SECURITY;
+CREATE INDEX partnership_submissions_created_at_idx ON public.partnership_submissions(created_at DESC);
+CREATE TABLE public.catering_submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), name text NOT NULL, email text NOT NULL, phone text NOT NULL DEFAULT '', organization text NOT NULL DEFAULT '', event_type text NOT NULL, preferred_date date NOT NULL, venue text NOT NULL, guest_count integer NOT NULL, message text NOT NULL);
+GRANT ALL ON public.catering_submissions TO service_role;
+ALTER TABLE public.catering_submissions ENABLE ROW LEVEL SECURITY;
+CREATE INDEX catering_submissions_created_at_idx ON public.catering_submissions(created_at DESC);

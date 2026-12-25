@@ -1,0 +1,388 @@
+{
+  "/": {
+    "title": "NHY Group | Global Brands. Local Expertise. Regional Ambition.",
+    "description": "Discover NHY, an Ethiopian business group connecting international brands with local markets through hospitality, travel retail, healthcare, beauty and distribution.",
+    "eyebrow": "ETHIOPIA • BUILT FOR GROWTH",
+    "headline": "Global Brands. Local Expertise. Regional Ambition.",
+    "intro": "We connect international brands with local markets, build businesses that serve everyday needs, and create new opportunities across Ethiopia’s evolving consumer economy.",
+    "sections": [
+      {
+        "heading": "A business built around opportunity.",
+        "id": "a-business-built-around-opportunity",
+        "body": "Rooted in Ethiopia, NHY brings together a diversified portfolio of businesses across hospitality, catering, travel retail, beauty, healthcare and consumer goods. We combine decades of operating experience with international partnerships and an understanding of the markets we serve.\n\nOur approach is simple: bring the right brands, capabilities and people together to create lasting value for customers and partners.\n\n**CTA:** Discover Our Story → /about"
+      },
+      {
+        "heading": "NHY at a glance",
+        "id": "nhy-at-a-glance",
+        "body": "**Since 1998** — London Café’s hospitality heritage  \n**11 locations** — London Café branches and partner-site cafés  \n**1,000+** — London Café hospitality employees  \n**4 airport retail shops** — NHY’s Bole International Airport footprint"
+      },
+      {
+        "heading": "Businesses that connect people and markets.",
+        "id": "businesses-that-connect-people-and-markets",
+        "body": "**Hospitality & Dining** — Creating welcoming spaces and memorable dining experiences through London Café and its signature concepts. [Explore Hospitality]\n\n**Catering & Institutional Services** — Delivering professional food and beverage services for organizations, conferences and special occasions. [Explore Catering]\n\n**Travel Retail & Aviation** — Serving international travelers through airport retail and hospitality. [Explore Travel Retail]\n\n**Beauty & Lifestyle** — Connecting consumers with international beauty brands and distinctive retail experiences. [Explore Beauty]\n\n**Healthcare & Pharmaceuticals** — Supporting access to quality pharmaceutical and consumer healthcare products through sourcing and distribution. [Explore Healthcare]\n\n**Consumer Goods & Distribution** — Connecting international suppliers with Ethiopian markets through established import and commercial capabilities. [Explore Distribution]\n\n**CTA:** View All Businesses → /businesses"
+      },
+      {
+        "heading": "International partnerships. Local execution.",
+        "id": "international-partnerships-local-execution",
+        "body": "Our experience with international franchises and distribution partners gives us a strong foundation for developing brands in Ethiopia. From market entry and retail operations to logistics and customer experience, we work to translate global standards into locally relevant results.\n\n**CTA:** Discover Our Brands → /brands"
+      },
+      {
+        "heading": "Building for the next chapter.",
+        "id": "building-for-the-next-chapter",
+        "body": "We are focused on strengthening our existing businesses, expanding our commercial capabilities and identifying opportunities that create long-term value. Ethiopia is our foundation; regional growth is our ambition.\n\n**CTA:** Explore Our Investment Approach → /investments"
+      },
+      {
+        "heading": "Let’s build something together.",
+        "id": "let-s-build-something-together",
+        "body": "Whether you are an international brand exploring Ethiopia, an organization seeking a reliable service partner or a business looking to develop a new opportunity, we welcome the conversation.\n\n**CTA:** Partner with NHY → /partnerships"
+      }
+    ]
+  },
+  "/about": {
+    "title": "About NHY Group | Our Story, Purpose & Leadership",
+    "description": "Learn about NHY’s Ethiopian roots, diversified operating businesses, international brand relationships and commitment to long-term growth.",
+    "eyebrow": "ABOUT NHY",
+    "headline": "Rooted in Ethiopia. Looking beyond borders.",
+    "intro": "We are a diversified Ethiopian business group with a foundation in hospitality and commerce, built on relationships, operational expertise and an ambition to create lasting value.",
+    "sections": [
+      {
+        "heading": "Our story",
+        "id": "story",
+        "body": "Our story is shaped by decades of entrepreneurship and service. Established in 1998, London Café grew from a hospitality venture into a network of cafés, restaurants and institutional catering services. Over time, NHY expanded its commercial activities into international brand distribution, duty-free retail, beauty, pharmaceuticals and airport hospitality.\n\nToday, our businesses serve consumers, organizations and international partners across Ethiopia. Each business is distinct, but shares a commitment to quality, reliability and understanding the needs of the people we serve."
+      },
+      {
+        "heading": "Our purpose",
+        "id": "purpose",
+        "body": "**Our vision** — To be a preferred partner for international brands in Ethiopia and a trusted operator of businesses that serve and enrich everyday life.\n\n**Our mission** — To create value through responsive service, responsible operations, strong partnerships and an unwavering focus on our customers."
+      },
+      {
+        "heading": "What guides us",
+        "id": "what-guides-us",
+        "body": "**Integrity** — We work with transparency, accountability and respect for our commitments.\n\n**Customer focus** — We build businesses around the needs and expectations of the people we serve.\n\n**Operational excellence** — We pursue consistent quality, efficiency and continuous improvement.\n\n**Partnership** — We believe sustainable growth comes from shared goals and long-term relationships.\n\n**Initiative** — We look for new opportunities and act with diligence and purpose."
+      },
+      {
+        "heading": "Our leadership",
+        "id": "leadership",
+        "body": "NHY’s leadership brings together entrepreneurial experience and expertise in operations, finance, commercial development and international partnerships.\n\n**Nurhussen Yassin Omer — Founder**\n\nWith a background in hospitality, trade and retail, Nurhussen Yassin Omer has guided the development of NHY’s diversified business portfolio and its long-standing relationships with international partners."
+      },
+      {
+        "heading": "Recognition & milestones",
+        "id": "recognition",
+        "body": "NHY’s history includes recognition for tax compliance, customs compliance, customer service and international brand performance. These milestones reflect our commitment to building businesses that earn the trust of customers and partners.\n\n**CTA:** Explore Our Businesses → /businesses"
+      }
+    ]
+  },
+  "/businesses": {
+    "title": "Our Businesses | NHY Group",
+    "description": "Explore NHY’s portfolio across hospitality, institutional catering, travel retail, beauty, pharmaceuticals and consumer goods distribution.",
+    "eyebrow": "OUR BUSINESSES",
+    "headline": "Different businesses. One shared commitment.",
+    "intro": "Our portfolio brings together established operating businesses and specialized commercial capabilities. Across every sector, we focus on understanding our customers, delivering dependable service and building strong partnerships.",
+    "sections": [
+      {
+        "heading": "Hospitality & Dining",
+        "id": "hospitality-dining",
+        "body": "From everyday cafés to contemporary restaurants and bar concepts, our hospitality portfolio creates spaces for people to connect, dine and enjoy memorable experiences.\n\n**CTA:** Discover Hospitality & Dining → /businesses/hospitality"
+      },
+      {
+        "heading": "Catering & Institutional Services",
+        "id": "catering-institutional-services",
+        "body": "We support organizations and events with tailored food and beverage services, backed by experienced teams and centralized production capabilities.\n\n**CTA:** Discover Catering → /businesses/catering"
+      },
+      {
+        "heading": "Travel Retail & Aviation",
+        "id": "travel-retail-aviation",
+        "body": "Our airport retail and hospitality operations connect international travelers with a range of brands, products and services at Bole International Airport.\n\n**CTA:** Discover Travel Retail → /businesses/travel-retail"
+      },
+      {
+        "heading": "Beauty & Lifestyle",
+        "id": "beauty-lifestyle",
+        "body": "We bring international beauty expertise closer to Ethiopian consumers through retail environments focused on product discovery and customer experience.\n\n**CTA:** Discover Beauty & Lifestyle → /businesses/beauty"
+      },
+      {
+        "heading": "Healthcare & Pharmaceuticals",
+        "id": "healthcare-pharmaceuticals",
+        "body": "We work with international pharmaceutical and healthcare suppliers to support responsible sourcing and distribution in Ethiopia.\n\n**CTA:** Discover Healthcare → /businesses/healthcare"
+      },
+      {
+        "heading": "Consumer Goods & Distribution",
+        "id": "consumer-goods-distribution",
+        "body": "We help connect international suppliers with Ethiopian markets through importation, logistics, commercial relationships and local market knowledge.\n\n**CTA:** Discover Distribution → /businesses/distribution"
+      },
+      {
+        "heading": "Beyond our operating businesses",
+        "id": "beyond-our-operating-businesses",
+        "body": "We also pursue selected strategic investments and joint ventures that complement our capabilities and support long-term growth.\n\n**CTA:** Explore Strategic Investments → /investments/joint-ventures"
+      }
+    ]
+  },
+  "/businesses/hospitality": {
+    "title": "Hospitality & Dining | London Café | NHY Group",
+    "description": "Discover London Café, Pace Restaurant and PATIO Bar, NHY’s hospitality concepts serving customers across Addis Ababa.",
+    "eyebrow": "HOSPITALITY & DINING",
+    "headline": "Bringing people together.",
+    "intro": "For more than two decades, London Café has been part of Addis Ababa’s hospitality landscape. From a morning coffee to a shared meal or an evening out, we create spaces for the everyday moments that bring people together.",
+    "sections": [
+      {
+        "heading": "London Café",
+        "id": "london-caf",
+        "body": "Established in 1998, London Café serves a range of Ethiopian and international dishes, coffee, bakery and pastry products through its cafés and partner-site locations. Our hospitality teams bring a focus on quality, welcoming service and consistency to each experience."
+      },
+      {
+        "heading": "Our signature concepts",
+        "id": "our-signature-concepts",
+        "body": "**Pace Restaurant** — A contemporary dining concept by London Café, bringing a fresh perspective to restaurant experiences in Addis Ababa.\n\n**PATIO Bar** — A relaxed bar and lounge concept by London Café, designed for social occasions and time spent together."
+      },
+      {
+        "heading": "Where to find us",
+        "id": "where-to-find-us",
+        "body": "**City locations:** Almenesh Plaza, Edna Mall, Morning Star, Sar Bet and VIP Alem Cinema.\n\n**Partner-site locations:** Safaricom (two locations), African Union Headquarters and National Bank of Ethiopia.\n\n**Airport locations:** Two London Café locations at Bole International Airport.\n\nAccess to some partner-site and airport locations may be restricted."
+      },
+      {
+        "heading": "Hospitality for every occasion",
+        "id": "hospitality-for-every-occasion",
+        "body": "Our network is supported by bakery and pastry production, experienced service teams and a dedicated delivery operation. For corporate and institutional requirements, our catering team offers tailored food and beverage services.\n\n**CTA:** Explore Catering Services → /businesses/catering  \n**CTA:** Make a Hospitality Enquiry → /contact?topic=hospitality"
+      }
+    ]
+  },
+  "/businesses/catering": {
+    "title": "Corporate & Event Catering | London Catering | NHY Group",
+    "description": "London Catering offers tailored food and beverage services for corporate functions, conferences, institutional clients and private events in Ethiopia.",
+    "eyebrow": "CATERING & INSTITUTIONAL SERVICES",
+    "headline": "Exceptional service, whatever the occasion.",
+    "intro": "London Catering brings together culinary expertise, experienced hospitality teams and coordinated service delivery to support events and institutions across Addis Ababa.\n\nFrom an intimate corporate meeting to a major conference, we work with clients to design food and beverage experiences around their requirements.",
+    "sections": [
+      {
+        "heading": "Our services",
+        "id": "our-services",
+        "body": "**Corporate catering** — Meetings, workshops, business lunches, receptions and recurring office requirements.\n\n**Conferences & institutional events** — Food and beverage services for conferences, diplomatic functions and large organizational gatherings.\n\n**Private celebrations & banquets** — Tailored catering for weddings, receptions, celebrations and special occasions.\n\n**Bakery & pastry supply** — Fresh bakery and pastry products for partner outlets and business clients."
+      },
+      {
+        "heading": "Built for complex requirements",
+        "id": "built-for-complex-requirements",
+        "body": "Our experience includes large institutional events and conferences, supported by centralized production, trained hospitality personnel and a dedicated logistics fleet. We place emphasis on food quality, hygiene, service coordination and careful planning."
+      },
+      {
+        "heading": "A catering experience designed around you.",
+        "id": "a-catering-experience-designed-around-you",
+        "body": "Tell us about your event, estimated guest numbers, preferred date, venue and service requirements. Our team will review your request and discuss suitable menu and service options.\n\n**CTA:** Request a Catering Proposal → /contact?topic=catering  \n**CTA:** Discuss an Institutional Contract → /partnerships?type=institutional"
+      }
+    ]
+  },
+  "/businesses/travel-retail": {
+    "title": "Travel Retail & Airport Hospitality | NHY Group",
+    "description": "Explore NHY’s duty-free retail, airport café and international lounge operations at Addis Ababa Bole International Airport.",
+    "eyebrow": "TRAVEL RETAIL & AVIATION",
+    "headline": "Connecting journeys with exceptional experiences.",
+    "intro": "At Addis Ababa Bole International Airport, NHY brings international brands, retail and hospitality together to serve travelers throughout their journey.\n\nOur airport operations draw on experience in international franchising, consumer retail and food and beverage services to create welcoming experiences for a diverse traveling audience.",
+    "sections": [
+      {
+        "heading": "NHY Duty Free Services",
+        "id": "nhy-duty-free-services",
+        "body": "Our duty-free retail operations offer international brands and travel retail products within the airport environment. We focus on product presentation, customer service and the requirements of regulated travel retail operations."
+      },
+      {
+        "heading": "Plaza Premium Lounge",
+        "id": "plaza-premium-lounge",
+        "body": "Through our international lounge partnership, NHY operates a Plaza Premium Lounge at Bole International Airport, offering a hospitality environment for eligible travelers to relax, dine and refresh before their onward journey."
+      },
+      {
+        "heading": "London Café at the airport",
+        "id": "london-caf-at-the-airport",
+        "body": "London Café’s airport locations bring the group’s hospitality experience to international and transit passengers, with food and beverage services within the airport."
+      },
+      {
+        "heading": "Opportunities in travel retail",
+        "id": "opportunities-in-travel-retail",
+        "body": "Our aviation footprint connects brand partners with an international audience and provides a platform for retail, hospitality and product discovery. We welcome conversations with brands and operators whose products and services complement the airport experience.\n\n**CTA:** Discuss a Travel Retail Partnership → /partnerships?type=travel-retail  \n**CTA:** Make a General Enquiry → /contact?topic=travel-retail"
+      }
+    ]
+  },
+  "/businesses/beauty": {
+    "title": "Beauty & Lifestyle | NHY Group",
+    "description": "Discover NHY’s beauty and lifestyle retail portfolio and experience representing international beauty brands in Ethiopia.",
+    "eyebrow": "BEAUTY & LIFESTYLE",
+    "headline": "Bringing global beauty closer.",
+    "intro": "We believe beauty is personal. NHY’s beauty retail activities connect customers with international products and experiences, with a focus on discovery, quality and service.",
+    "sections": [
+      {
+        "heading": "M·A·C Cosmetics",
+        "id": "m-a-c-cosmetics",
+        "body": "NHY introduced a standalone M·A·C Cosmetics retail presence in Ethiopia, reflecting our experience in international brand representation and specialized retail. Our approach brings together product presentation, customer engagement and the standards expected of an international beauty brand."
+      },
+      {
+        "heading": "Fashion Beauty Spot",
+        "id": "fashion-beauty-spot",
+        "body": "Fashion Beauty Spot forms part of NHY’s beauty and lifestyle portfolio, with a focus on the beauty retail experience and connecting customers with relevant products."
+      },
+      {
+        "heading": "International brands, local understanding.",
+        "id": "international-brands-local-understanding",
+        "body": "Our experience in beauty retail gives us insight into local consumer preferences and the requirements of bringing international brands into the Ethiopian market.\n\nWe welcome opportunities to work with beauty and lifestyle brands seeking a committed local operating partner.\n\n**CTA:** Explore Our Brands → /brands  \n**CTA:** Discuss a Beauty Partnership → /partnerships?type=beauty"
+      }
+    ]
+  },
+  "/businesses/healthcare": {
+    "title": "Healthcare & Pharmaceuticals | NHY Group",
+    "description": "Learn about NHY’s pharmaceutical sourcing and distribution activities and its experience with international healthcare suppliers in Ethiopia.",
+    "eyebrow": "HEALTHCARE & PHARMACEUTICALS",
+    "headline": "Supporting access through responsible partnerships.",
+    "intro": "NHY’s healthcare activities focus on the sourcing and distribution of pharmaceutical and related products through international supplier relationships and local commercial capabilities.\n\nWe recognize the responsibility that comes with operating in healthcare and the importance of quality, product integrity and regulatory compliance.",
+    "sections": [
+      {
+        "heading": "NHY Pharmacy",
+        "id": "nhy-pharmacy",
+        "body": "NHY Pharmacy forms part of our healthcare portfolio, supporting our pharmaceutical activities and our ambition to improve access to appropriate products through authorized channels."
+      },
+      {
+        "heading": "International sourcing relationships",
+        "id": "international-sourcing-relationships",
+        "body": "Our portfolio has included pharmaceutical products from Medochemie and specialized nutrition products from France Lait. These relationships reflect our experience working with international suppliers across regulated product categories."
+      },
+      {
+        "heading": "Responsible distribution",
+        "id": "responsible-distribution",
+        "body": "We aim to support the appropriate handling, documentation and distribution of products in line with applicable requirements, working with authorized partners and relevant regulatory processes."
+      },
+      {
+        "heading": "Partner with our healthcare business",
+        "id": "partner-with-our-healthcare-business",
+        "body": "We welcome enquiries from pharmaceutical manufacturers and healthcare suppliers interested in exploring suitable distribution opportunities in Ethiopia.\n\n**CTA:** Discuss a Healthcare Partnership → /partnerships?type=healthcare  \n**CTA:** Contact NHY Pharmacy → /contact?topic=healthcare"
+      }
+    ]
+  },
+  "/businesses/distribution": {
+    "title": "Consumer Goods & Distribution | NHY Group",
+    "description": "NHY connects international suppliers with the Ethiopian market through importation, distribution, logistics and local commercial expertise.",
+    "eyebrow": "CONSUMER GOODS & DISTRIBUTION",
+    "headline": "Connecting brands with opportunity.",
+    "intro": "Entering a new market takes more than moving products. It takes local insight, dependable operations and a partner who understands how to build relationships with customers and channels.\n\nNHY brings experience in international sourcing, imports, logistics, retail operations and local distribution across multiple product categories.",
+    "sections": [
+      {
+        "heading": "From market opportunity to execution",
+        "id": "from-market-opportunity-to-execution",
+        "body": "**Market understanding** — Local consumer insight, channel assessment and commercial planning.\n\n**Import & logistics coordination** — Supplier coordination, import documentation, inventory and domestic distribution planning.\n\n**Route-to-market development** — Connecting relevant products with appropriate retail, hospitality and business customers.\n\n**Brand representation** — Supporting approved product presentation, customer engagement and local commercial development in line with brand standards."
+      },
+      {
+        "heading": "An integrated commercial platform",
+        "id": "an-integrated-commercial-platform",
+        "body": "Our experience across consumer-facing businesses and institutional services gives us a broad perspective on the Ethiopian market. Where appropriate, our operating businesses and commercial relationships can support new product introductions and channel development."
+      },
+      {
+        "heading": "Built on long-term relationships",
+        "id": "built-on-long-term-relationships",
+        "body": "We work to align the objectives of international suppliers and local market partners through clear commercial arrangements, responsible operations and a shared commitment to sustainable growth.\n\n**CTA:** Explore Distribution Opportunities → /partnerships?type=distribution  \n**CTA:** View Our Brands → /brands"
+      }
+    ]
+  },
+  "/brands": {
+    "title": "Our Brands & International Partners | NHY Group",
+    "description": "Explore the businesses, concepts and international brand relationships that form NHY’s commercial portfolio.",
+    "eyebrow": "OUR BRANDS",
+    "headline": "Brands we build. Partnerships we value.",
+    "intro": "Our portfolio brings together homegrown businesses, international franchises and supplier relationships. Across these different models, our focus is on creating value through local expertise, customer experience and long-term collaboration.",
+    "sections": [
+      {
+        "heading": "Our own concepts and businesses",
+        "id": "our-own-concepts-and-businesses",
+        "body": "**London Café** — Our established café and hospitality brand, serving customers across Addis Ababa. [Explore]\n\n**London Catering** — Tailored catering and institutional food services. [Explore]\n\n**Pace Restaurant** — Contemporary dining by London Café. [Explore]\n\n**PATIO Bar** — A relaxed social and lounge concept by London Café. [Explore]\n\n**NHY Duty Free Services** — International travel retail at Bole International Airport. [Explore]\n\n**NHY Pharmacy** — Our healthcare and pharmaceutical business. [Explore]\n\n**Fashion Beauty Spot** — Part of our beauty and lifestyle portfolio. [Explore]"
+      },
+      {
+        "heading": "International franchises and operating relationships",
+        "id": "international-franchises-and-operating-relationships",
+        "body": "**M·A·C Cosmetics** — International beauty retail experience in Ethiopia. [Explore Beauty]\n\n**Plaza Premium Lounge** — International airport hospitality at Bole International Airport. [Explore Travel Retail]"
+      },
+      {
+        "heading": "International supply and distribution relationships",
+        "id": "international-supply-and-distribution-relationships",
+        "body": "**Medochemie** — Pharmaceutical supply relationship. [Explore Healthcare]\n\n**France Lait** — Specialized nutrition product relationship. [Explore Healthcare]"
+      },
+      {
+        "heading": "Strategic venture portfolio",
+        "id": "strategic-venture-portfolio",
+        "body": "Selected beverage distribution relationships are associated with NHY’s separate spirits and wine venture. Explore our strategic investments to learn more about our approach to partnerships and joint ventures.\n\n**CTA:** Explore Strategic Investments → /investments/joint-ventures  \n**CTA:** Become a Brand Partner → /partnerships"
+      }
+    ]
+  },
+  "/investments": {
+    "title": "Investments & Growth Strategy | NHY Group",
+    "description": "Explore NHY’s approach to strengthening established businesses, pursuing strategic partnerships and developing future growth opportunities.",
+    "eyebrow": "INVESTMENTS & GROWTH",
+    "headline": "Building businesses for the next chapter.",
+    "intro": "NHY’s growth is grounded in its experience as an operator. We pursue opportunities where our local knowledge, commercial relationships and operating capabilities can create long-term value.\n\nOur ambition is to strengthen our position in Ethiopia while selectively exploring opportunities beyond our established markets.",
+    "sections": [
+      {
+        "heading": "Our growth priorities",
+        "id": "our-growth-priorities",
+        "body": "**Strengthen our core businesses.** Invest in the capabilities, systems and infrastructure that support operational quality, efficiency and customer experience.\n\n**Develop international partnerships.** Work with brands and operators seeking a local partner with commercial experience and an understanding of Ethiopia.\n\n**Explore complementary sectors.** Evaluate opportunities that align with our existing competencies or bring new capabilities to the group.\n\n**Build scalable platforms.** Develop operating models that can support future growth across locations, channels and, where appropriate, markets."
+      },
+      {
+        "heading": "Our approach",
+        "id": "our-approach",
+        "body": "We look for opportunities with a clear commercial rationale, complementary strengths, a credible operating model and alignment between partners. We assess opportunities individually, considering their potential, risks and requirements for execution."
+      },
+      {
+        "heading": "Ethiopia first. Regional ambition.",
+        "id": "ethiopia-first-regional-ambition",
+        "body": "Ethiopia remains the foundation of our business. As we develop our capabilities, we will evaluate regional opportunities selectively and in collaboration with suitable partners.\n\n**CTA:** Explore Strategic Investments & Joint Ventures → /investments/joint-ventures  \n**CTA:** Discuss an Investment Opportunity → /partnerships?type=investment"
+      },
+      {
+        "heading": "Strategic investments & joint ventures",
+        "id": "joint-ventures",
+        "body": "Complementary strengths. Shared opportunity.\n\nWe believe the right partnerships can bring together capabilities, relationships and expertise that create more value than any one business could achieve alone.\n\nNHY evaluates selected strategic ventures that align with our long-term commercial direction and operating experience.\n\n**NHY Spirits & Wine**\n\nNHY Spirits & Wine is a separately organized venture focused on the marketing and distribution of international spirits and wines. Its specialized commercial focus reflects the importance of dedicated expertise, appropriate governance and brand stewardship within this category.\n\n**Our approach to joint ventures**\n\nWe seek partners with complementary strengths, shared commercial objectives and a commitment to responsible operations. Each venture is structured according to its own needs, market conditions and agreed governance arrangements.\n\n**CTA:** Discuss a Joint Venture Opportunity → /partnerships?type=joint-venture"
+      }
+    ]
+  },
+  "/partnerships": {
+    "title": "Partner with NHY | International Brands & Business Opportunities",
+    "description": "Explore distribution, franchise, commercial and institutional partnership opportunities with NHY in Ethiopia.",
+    "eyebrow": "PARTNER WITH NHY",
+    "headline": "Your local partner for lasting growth.",
+    "intro": "A successful partnership begins with understanding the market, sharing a clear ambition and bringing the right capabilities together.\n\nNHY welcomes conversations with international brands, franchise operators, suppliers, institutional clients and businesses looking to develop opportunities in Ethiopia.",
+    "sections": [
+      {
+        "heading": "How we can work together",
+        "id": "how-we-can-work-together",
+        "body": "**International brand distribution** — Explore market entry, product sourcing, import coordination and route-to-market development.\n\n**Franchising & brand operations** — Discuss opportunities to establish and operate international concepts within Ethiopia.\n\n**Travel retail & hospitality** — Explore suitable brand, product and service partnerships across our aviation and hospitality businesses.\n\n**Institutional & commercial services** — Develop tailored catering, hospitality or supply arrangements for organizational needs.\n\n**Strategic investments & joint ventures** — Discuss complementary opportunities that align with NHY’s long-term growth priorities."
+      },
+      {
+        "heading": "Why NHY?",
+        "id": "why-nhy",
+        "body": "We combine local operating experience, an established business portfolio, international brand relationships and a practical understanding of the Ethiopian commercial environment. We aim to develop partnerships that are grounded in clear objectives and built to last."
+      }
+    ]
+  },
+  "/careers": {
+    "title": "Careers at NHY Group | Work With Us",
+    "description": "Explore career opportunities across NHY’s hospitality, retail, distribution, healthcare and corporate operations in Ethiopia.",
+    "eyebrow": "CAREERS",
+    "headline": "Build your next chapter with NHY.",
+    "intro": "Our businesses are built by people who care about the work they do and the customers they serve. Across NHY, we value initiative, professionalism, collaboration and a commitment to continuous improvement.",
+    "sections": [
+      {
+        "heading": "Different opportunities. A shared ambition.",
+        "id": "different-opportunities-a-shared-ambition",
+        "body": "From hospitality and retail to logistics, healthcare and corporate operations, our diverse portfolio creates opportunities for people with different skills and experiences."
+      }
+    ]
+  },
+  "/contact": {
+    "title": "Contact NHY Group | Addis Ababa, Ethiopia",
+    "description": "Get in touch with NHY for corporate enquiries, catering, hospitality, brand partnerships and other business services.",
+    "eyebrow": "CONTACT US",
+    "headline": "We welcome the conversation.",
+    "intro": "Whether you have a question about one of our businesses, a service enquiry or a new partnership opportunity, tell us how we can help.",
+    "sections": [
+      {
+        "heading": "Our head office",
+        "id": "our-head-office",
+        "body": "Addis Ababa, Ethiopia."
+      },
+      {
+        "heading": "Get in touch",
+        "id": "get-in-touch",
+        "body": "**Business enquiries** — For international brands, franchise opportunities and strategic partnerships, visit our Partner with NHY page.\n\n**Service enquiries** — For catering, hospitality, retail and other business services, select the relevant business in the form below.\n\n**Careers** — Visit our Careers page for current vacancies and application instructions.\n\n**CTA:** Partner with NHY → /partnerships\n**CTA:** Explore Careers → /careers"
+      }
+    ]
+  }
+}
