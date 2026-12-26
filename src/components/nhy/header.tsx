@@ -16,7 +16,7 @@ import {
   NavigationMenuContent,
   NavigationMenuLink,
 } from "@/components/ui/navigation-menu";
-import logo from "@/assets/nhy-logo-full.asset.json";
+import logo from "@/assets/nhy-group-logo.asset.json";
 import { sectors } from "@/lib/nhy/site";
 import { SiteLink } from "./link";
 export function Header() {
@@ -33,7 +33,7 @@ export function Header() {
       <header className="site-header">
         <div className="header-inner">
           <SiteLink href="/" className="brand">
-            <img src={logo.url} alt="NHY Import and Export — Home" width="156" height="96" />
+            <img src={logo.url} alt="NHY Group — Home" width="190" height="98" />
           </SiteLink>
           <div className="desktop-nav">
             <nav aria-label="Main navigation">

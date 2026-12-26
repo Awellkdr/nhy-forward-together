@@ -2,10 +2,22 @@ import pages from "./pages.json";
 import city from "@/assets/nhy-city.asset.json";
 import cafe from "@/assets/nhy-cafe.asset.json";
 import airport from "@/assets/nhy-airport.asset.json";
+import beauty from "@/assets/nhy-beauty.asset.json";
+import healthcare from "@/assets/nhy-healthcare.asset.json";
+import catering from "@/assets/nhy-catering.asset.json";
+import distribution from "@/assets/nhy-distribution.asset.json";
 export type ContentPath = keyof typeof pages;
 export type SitePath = ContentPath | "/news" | "/privacy" | "/terms";
 export const pageCopy = pages;
-export const photos = { city: city.url, cafe: cafe.url, airport: airport.url };
+export const photos = {
+  city: city.url,
+  cafe: cafe.url,
+  airport: airport.url,
+  beauty: beauty.url,
+  healthcare: healthcare.url,
+  catering: catering.url,
+  distribution: distribution.url,
+};
 export const sectors = [
   {
     path: "/businesses/hospitality",
@@ -22,7 +34,7 @@ export const sectors = [
     short: "Service for every occasion.",
     description:
       "Delivering professional food and beverage services for organizations, conferences and special occasions.",
-    image: cafe.url,
+    image: catering.url,
     category: "Catering",
   },
   {
@@ -39,7 +51,7 @@ export const sectors = [
     short: "Global beauty, closer to home.",
     description:
       "Connecting consumers with international beauty brands and distinctive retail experiences.",
-    image: "",
+    image: beauty.url,
     category: "Beauty",
   },
   {
@@ -48,7 +60,7 @@ export const sectors = [
     short: "Responsible partnerships. Better access.",
     description:
       "Supporting access to quality pharmaceutical and consumer healthcare products through sourcing and distribution.",
-    image: "",
+    image: healthcare.url,
     category: "Healthcare",
   },
   {
@@ -57,7 +69,7 @@ export const sectors = [
     short: "Local knowledge. Global connections.",
     description:
       "Connecting international suppliers with Ethiopian markets through established import and commercial capabilities.",
-    image: airport.url,
+    image: distribution.url,
     category: "Distribution",
   },
 ] as const;

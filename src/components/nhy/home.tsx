@@ -8,7 +8,7 @@ import {
   PackageOpen,
 } from "lucide-react";
 import { photos, sectors } from "@/lib/nhy/site";
-import mark from "@/assets/nhy-logo-mark.asset.json";
+import mark from "@/assets/nhy-group-symbol.asset.json";
 import { SiteLink } from "./link";
 const icons = [Coffee, UtensilsCrossed, Plane, Sparkles, HeartPulse, PackageOpen];
 export function BusinessGrid({ compact = false }: { compact?: boolean }) {
@@ -78,10 +78,7 @@ export function Home() {
     <>
       <section className="home-hero">
         <div className="hero-copy">
-          <div className="hero-eyebrow">
-            <span />
-            Ethiopia · Built for growth
-          </div>
+          <div className="hero-eyebrow">Ethiopia · Built for growth</div>
           <h1>
             Global Brands.
             <br />
@@ -94,7 +91,7 @@ export function Home() {
             needs, and create new opportunities across Ethiopia’s evolving consumer economy.
           </p>
           <div className="hero-actions">
-            <SiteLink href="/businesses" className="button button-primary" arrow>
+            <SiteLink href="/businesses" className="button button-light" arrow>
               Explore Our Businesses
             </SiteLink>
             <SiteLink href="/partnerships" className="text-link" arrow>
@@ -110,18 +107,16 @@ export function Home() {
             width="1792"
             height="1008"
           />
-          <div className="hero-angle" />
+          <div className="hero-ray" aria-hidden="true">
+            <img src={mark.url} alt="" width="250" height="295" />
+          </div>
           <div className="image-caption">
             <span>Addis Ababa, Ethiopia</span>
             <span>Our foundation. Our future.</span>
           </div>
         </div>
         <div className="hero-bottom">
-          <span>
-            A world of opportunity.
-            <br />
-            An Ethiopian perspective.
-          </span>
+          <span>A world of opportunity. An Ethiopian perspective.</span>
           <a href="#our-story" className="scroll-link">
             Discover NHY <span>↓</span>
           </a>

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { pageCopy, photos, type ContentPath } from "@/lib/nhy/site";
-import mark from "@/assets/nhy-logo-mark.asset.json";
+import mark from "@/assets/nhy-group-symbol.asset.json";
 import { SiteLink } from "./link";
 import { EnquiryForm } from "./enquiry-form";
 import { BusinessGrid, Conversation } from "./home";
@@ -104,12 +104,19 @@ export function ContentPage({
 }) {
   const p = pageCopy[path];
   const isForm = path === "/contact" || path === "/partnerships" || path === "/businesses/catering";
-  const photo =
-    path.includes("hospitality") || path.includes("catering")
-      ? photos.cafe
-      : path.includes("travel") || path.includes("distribution")
+  const photo = path.includes("hospitality")
+    ? photos.cafe
+    : path.includes("catering")
+      ? photos.catering
+      : path.includes("travel")
         ? photos.airport
-        : photos.city;
+        : path.includes("distribution")
+          ? photos.distribution
+          : path.includes("beauty")
+            ? photos.beauty
+            : path.includes("healthcare")
+              ? photos.healthcare
+              : photos.city;
   const formal = path === "/brands" || path === "/contact" || path === "/partnerships";
   return (
     <>

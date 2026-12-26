@@ -1,12 +1,11 @@
-import mark from "@/assets/nhy-logo-mark.asset.json";
+import mark from "@/assets/nhy-group-white.asset.json";
 import { SiteLink } from "./link";
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <img src={mark.url} alt="NHY" width="65" height="65" />
-          <h2>NHY Group</h2>
+          <img src={mark.url} alt="NHY" width="210" height="108" />
           <p>
             Global Brands. Local Expertise.
             <br />
