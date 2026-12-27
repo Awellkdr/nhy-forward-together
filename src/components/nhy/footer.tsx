@@ -1,11 +1,31 @@
-import mark from "@/assets/nhy-group-white.asset.json";
+import mark from "@/assets/nhy-group-vector-white.asset.json";
 import { SiteLink } from "./link";
 export function Footer() {
   return (
     <footer className="site-footer">
+      <div className="container footer-invitation">
+        <span className="section-label">The next opportunity starts here</span>
+        <div>
+          <h2>
+            Let’s build
+            <br />
+            something together.
+          </h2>
+          <div>
+            <p>
+              Whether you are an international brand exploring Ethiopia, an organization seeking a
+              reliable service partner or a business looking to develop a new opportunity, we
+              welcome the conversation.
+            </p>
+            <SiteLink href="/partnerships" className="button button-primary" arrow>
+              Partner with NHY
+            </SiteLink>
+          </div>
+        </div>
+      </div>
       <div className="container footer-grid">
         <div className="footer-brand">
-          <img src={mark.url} alt="NHY" width="210" height="108" />
+          <img src={mark.url} alt="NHY Group" width="210" height="108" />
           <p>
             Global Brands. Local Expertise.
             <br />

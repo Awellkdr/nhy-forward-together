@@ -8,7 +8,10 @@ import {
   PackageOpen,
 } from "lucide-react";
 import { photos, sectors } from "@/lib/nhy/site";
-import mark from "@/assets/nhy-group-symbol.asset.json";
+import mark from "@/assets/nhy-group-vector-symbol.asset.json";
+import film from "@/assets/nhy-temporary-film.asset.json";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowLeft, ArrowRight, Play, Pause, Plus, Minus } from "lucide-react";
 import { SiteLink } from "./link";
 const icons = [Coffee, UtensilsCrossed, Plane, Sparkles, HeartPulse, PackageOpen];
 export function BusinessGrid({ compact = false }: { compact?: boolean }) {
@@ -73,25 +76,316 @@ export function Conversation() {
     </section>
   );
 }
-export function Home() {
+
+const brandCards = [
+  { name: "London Café", tag: "Hospitality · Since 1998", image: photos.cafe },
+  { name: "M·A·C", tag: "Beauty & lifestyle", image: photos.beauty },
+  { name: "Plaza Premium Lounge", tag: "Travel & hospitality", image: photos.airport },
+  { name: "pace Restaurant", tag: "Hospitality & dining", image: photos.catering },
+  { name: "PATIO Bar & Lounge", tag: "Hospitality & dining", image: photos.cafe },
+];
+function CurvedCarousel() {
+  const [active, setActive] = useState(0);
+  const start = useRef(0);
+  const move = (step: number) =>
+    setActive((n) => (n + step + brandCards.length) % brandCards.length);
   return (
-    <>
-      <section className="home-hero">
-        <div className="hero-copy">
-          <div className="hero-eyebrow">Ethiopia · Built for growth</div>
-          <h1>
-            Global Brands.
+    <section className="nhy-brand-stage" aria-label="Our brands and partners">
+      <div className="container section-heading">
+        <div>
+          <span className="section-label">Our brands & partners</span>
+          <h2>
+            International partnerships.
             <br />
-            Local Expertise.
-            <br />
-            Regional Ambition.
-          </h1>
+            Local execution.
+          </h2>
+        </div>
+        <p>
+          From market entry and retail operations to logistics and customer experience, we translate
+          global standards into locally relevant results.
+        </p>
+      </div>
+      <div
+        className="arc-carousel"
+        aria-roledescription="carousel"
+        onPointerDown={(e) => {
+          start.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          const delta = e.clientX - start.current;
+          if (Math.abs(delta) > 60) move(delta > 0 ? -1 : 1);
+        }}
+      >
+        {brandCards.map((b, i) => {
+          const offset = ((i - active + 7) % 5) - 2;
+          return (
+            <article
+              key={b.name}
+              className="arc-card"
+              data-active={offset === 0}
+              style={{ "--arc-offset": offset } as CSSProperties}
+              aria-label={b.name}
+            >
+              <img
+                src={b.image}
+                alt={`Illustrative ${b.tag.split(" ·")[0]?.toLowerCase()} setting`}
+                loading="lazy"
+                width="720"
+                height="480"
+              />
+              <div>
+                <span>{b.tag}</span>
+                <h3>{b.name}</h3>
+                <SiteLink href="/brands" aria-label={`Explore ${b.name}`}>
+                  <ArrowUpRight size={25} />
+                </SiteLink>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="container arc-controls">
+        <div>
+          <button onClick={() => move(-1)} aria-label="Previous brand">
+            <ArrowLeft size={20} />
+          </button>
+          <button onClick={() => move(1)} aria-label="Next brand">
+            <ArrowRight size={20} />
+          </button>
+        </div>
+        <span className="arc-status" aria-live="polite">
+          {brandCards[active]?.name} <small>{String(active + 1).padStart(2, "0")} / 05</small>
+        </span>
+        <SiteLink href="/brands" className="text-link" arrow>
+          Discover Our Brands
+        </SiteLink>
+      </div>
+      <div className="container brands-bottom">
+        <span>Homegrown concepts. International relationships.</span>
+        <div className="arc-progress" aria-hidden="true">
+          <span style={{ transform: `translateX(${active * 100}%)` }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+function BusinessPanels() {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="business-panels">
+      {sectors.map((s, i) => (
+        <article className="business-panel" data-open={active === i} key={s.path}>
+          <button
+            className="panel-trigger"
+            aria-expanded={active === i}
+            aria-controls={`business-panel-${i}`}
+            onClick={() => setActive(i)}
+          >
+            <span className="panel-number">0{i + 1}</span>
+            <span>{s.category}</span>
+            {active === i ? <Minus size={20} /> : <Plus size={20} />}
+          </button>
+          <div id={`business-panel-${i}`} className="panel-content" hidden={active !== i}>
+            <img
+              src={s.image}
+              alt={`Illustrative ${s.category.toLowerCase()} setting`}
+              width="720"
+              height="480"
+              loading="lazy"
+            />
+            <div>
+              <h3>{s.name}</h3>
+              <p>{s.description}</p>
+              <SiteLink href={s.path} className="text-link" arrow>
+                Explore {s.category}
+              </SiteLink>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+function TemporaryFilm() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) element.pause();
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(element);
+    const pause = () => {
+      if (document.hidden) element.pause();
+    };
+    document.addEventListener("visibilitychange", pause);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", pause);
+      element.pause();
+    };
+  }, []);
+  return (
+    <section className="nhy-film" aria-label="NHY temporary video showcase">
+      <video
+        ref={ref}
+        poster={photos.city}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)}
+      >
+        <source src={film.url} type="video/mp4" />
+      </video>
+      <div className="film-shade" />
+      <img
+        className="film-symbol"
+        src={mark.url}
+        alt=""
+        aria-hidden="true"
+        width="365"
+        height="428"
+      />
+      <div className="film-caption">
+        <span>Addis Ababa, Ethiopia</span>
+        <span>Our foundation. Our future.</span>
+      </div>
+      <div className="film-control">
+        <span>
+          {failed
+            ? "Video unavailable · illustrative preview"
+            : "Temporary film · illustrative imagery"}
+        </span>
+        <button
+          disabled={failed}
+          aria-label={playing ? "Pause showcase video" : "Play showcase video"}
+          onClick={() => {
+            const v = ref.current;
+            if (v) {
+              if (playing) v.pause();
+              else void v.play().catch(() => setFailed(true));
+            }
+          }}
+        >
+          {playing ? <Pause size={20} /> : <Play size={20} />} {playing ? "Pause" : "Play film"}
+        </button>
+      </div>
+    </section>
+  );
+}
+export function Home() {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let disposed = false;
+    let cleanup = () => {};
+    async function setup() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+        import("lenis"),
+      ]);
+      if (disposed || !root.current) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const lenis = window.matchMedia("(pointer: fine)").matches
+        ? new Lenis({ smoothWheel: true, lerp: 0.12, anchors: true })
+        : null;
+      const tick = (time: number) => lenis?.raf(time * 1000);
+      if (lenis) {
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(tick);
+      }
+      const context = gsap.context(() => {
+        gsap.from(".nhy-opening h1 span", {
+          y: 42,
+          opacity: 0.3,
+          duration: 1,
+          stagger: 0.1,
+          ease: "power3.out",
+        });
+        gsap.to(".film-symbol", {
+          rotation: 12,
+          yPercent: -12,
+          ease: "none",
+          scrollTrigger: { trigger: ".nhy-film", start: "top bottom", end: "bottom top", scrub: 1 },
+        });
+        gsap.utils
+          .toArray<HTMLElement>(
+            ".story-section h2, .section-heading h2, .execution-copy h2, .growth-copy h2, .glance-heading",
+          )
+          .forEach((el) =>
+            gsap.from(el, {
+              y: 32,
+              opacity: 0.45,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 90%" },
+            }),
+          );
+        gsap.from(".story-copy", {
+          opacity: 0.35,
+          scrollTrigger: {
+            trigger: ".story-section",
+            start: "top 80%",
+            end: "center center",
+            scrub: true,
+          },
+        });
+        gsap.from(".photo-stack img", {
+          rotation: 0,
+          y: 55,
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: ".photo-stack",
+            start: "top 85%",
+            end: "center center",
+            scrub: 1,
+          },
+        });
+      }, root);
+      const refresh = () => {
+        if (!disposed) ScrollTrigger.refresh();
+      };
+      void document.fonts.ready.then(refresh);
+      cleanup = () => {
+        context.revert();
+        gsap.ticker.remove(tick);
+        lenis?.destroy();
+      };
+    }
+    void setup();
+    return () => {
+      disposed = true;
+      cleanup();
+    };
+  }, []);
+  return (
+    <div className="nhy-home" ref={root}>
+      <section className="nhy-opening container">
+        <div className="opening-top">
+          <span>Ethiopia · Built for growth</span>
+          <a href="#our-story">Discover NHY ↓</a>
+        </div>
+        <h1>
+          <span>Global Brands.</span>
+          <span>Local Expertise.</span>
+          <span className="opening-accent">Regional Ambition.</span>
+        </h1>
+        <div className="opening-bottom">
           <p>
             We connect international brands with local markets, build businesses that serve everyday
             needs, and create new opportunities across Ethiopia’s evolving consumer economy.
           </p>
-          <div className="hero-actions">
-            <SiteLink href="/businesses" className="button button-light" arrow>
+          <div>
+            <SiteLink href="/businesses" className="button button-primary" arrow>
               Explore Our Businesses
             </SiteLink>
             <SiteLink href="/partnerships" className="text-link" arrow>
@@ -99,29 +393,8 @@ export function Home() {
             </SiteLink>
           </div>
         </div>
-        <div className="hero-image">
-          <img
-            src={photos.city}
-            alt="Illustrative Addis Ababa skyline at blue hour"
-            fetchPriority="high"
-            width="1792"
-            height="1008"
-          />
-          <div className="hero-ray" aria-hidden="true">
-            <img src={mark.url} alt="" width="250" height="295" />
-          </div>
-          <div className="image-caption">
-            <span>Addis Ababa, Ethiopia</span>
-            <span>Our foundation. Our future.</span>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <span>A world of opportunity. An Ethiopian perspective.</span>
-          <a href="#our-story" className="scroll-link">
-            Discover NHY <span>↓</span>
-          </a>
-        </div>
       </section>
+      <TemporaryFilm />
       <section className="story-section container" id="our-story">
         <div>
           <span className="section-label">Who we are</span>
@@ -146,36 +419,7 @@ export function Home() {
           </SiteLink>
         </div>
       </section>
-      <section className="glance-section">
-        <div className="container">
-          <div className="glance-heading">
-            <span className="section-label">NHY at a glance</span>
-            <span>A heritage of service. A portfolio of possibility.</span>
-          </div>
-          <div className="glance-grid">
-            <div>
-              <strong>
-                1998<span>Since</span>
-              </strong>
-              <p>London Café’s hospitality heritage</p>
-            </div>
-            <div>
-              <strong>11</strong>
-              <p>London Café locations & partner-site cafés</p>
-            </div>
-            <div>
-              <strong>
-                1,000<span>+</span>
-              </strong>
-              <p>London Café hospitality employees</p>
-            </div>
-            <div>
-              <strong>4</strong>
-              <p>Airport retail shops at Bole International Airport</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CurvedCarousel />
       <section className="portfolio-section container">
         <div className="section-heading">
           <div>
@@ -196,49 +440,24 @@ export function Home() {
             </SiteLink>
           </div>
         </div>
-        <BusinessGrid />
-      </section>
-      <section className="brands-section">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="section-label">Our brands & partners</span>
-              <h2>
-                International partnerships.
-                <br />
-                Local execution.
-              </h2>
-            </div>
-            <p>
-              From market entry and retail operations to logistics and customer experience, we
-              translate global standards into locally relevant results.
-            </p>
-          </div>
-          <div className="brand-wordmarks" aria-label="Selected businesses and brand relationships">
-            <span className="london-wordmark">
-              London Café<small>Since 1998</small>
-            </span>
-            <span className="mac-wordmark">M·A·C</span>
-            <span className="plaza-wordmark">
-              Plaza Premium<small>Lounge</small>
-            </span>
-            <span className="pace-wordmark">
-              pace<small>Restaurant</small>
-            </span>
-            <span className="patio-wordmark">
-              PATIO<small>Bar & Lounge</small>
-            </span>
-          </div>
-          <div className="brands-bottom">
-            <span>Homegrown concepts. International relationships.</span>
-            <SiteLink href="/brands" className="text-link" arrow>
-              Discover Our Brands
-            </SiteLink>
-          </div>
-        </div>
+        <BusinessPanels />
       </section>
       <section className="execution-section container">
-        <div className="execution-image">
+        <div className="execution-image photo-stack">
+          <img
+            src={photos.beauty}
+            alt="Illustrative beauty retail detail"
+            width="720"
+            height="480"
+            loading="lazy"
+          />
+          <img
+            src={photos.catering}
+            alt="Illustrative banquet setting"
+            width="720"
+            height="480"
+            loading="lazy"
+          />
           <img
             src={photos.cafe}
             alt="Illustrative contemporary café interior"
@@ -300,11 +519,40 @@ export function Home() {
           </SiteLink>
         </div>
       </section>
-      <Conversation />
+      <section className="glance-section">
+        <div className="container">
+          <div className="glance-heading">
+            <span className="section-label">NHY at a glance</span>
+            <span>A heritage of service. A portfolio of possibility.</span>
+          </div>
+          <div className="glance-grid">
+            <div>
+              <strong>
+                1998<span>Since</span>
+              </strong>
+              <p>London Café’s hospitality heritage</p>
+            </div>
+            <div>
+              <strong>11</strong>
+              <p>London Café locations & partner-site cafés</p>
+            </div>
+            <div>
+              <strong>
+                1,000<span>+</span>
+              </strong>
+              <p>London Café hospitality employees</p>
+            </div>
+            <div>
+              <strong>4</strong>
+              <p>Airport retail shops at Bole International Airport</p>
+            </div>
+          </div>
+        </div>
+      </section>
       <div className="imagery-note container">
-        Photography is AI-generated and illustrative. Company facts and brand relationships are
-        subject to approval before publication.
+        Photography and the temporary film are AI-generated illustrative stand-ins. Company facts
+        and brand relationships are subject to approval before publication.
       </div>
-    </>
+    </div>
   );
 }

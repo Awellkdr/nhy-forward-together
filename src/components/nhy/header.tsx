@@ -16,7 +16,7 @@ import {
   NavigationMenuContent,
   NavigationMenuLink,
 } from "@/components/ui/navigation-menu";
-import logo from "@/assets/nhy-group-logo.asset.json";
+import logo from "@/assets/nhy-group-vector.asset.json";
 import { sectors } from "@/lib/nhy/site";
 import { SiteLink } from "./link";
 export function Header() {

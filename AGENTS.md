@@ -36,3 +36,5 @@ use the editor.
 - Keep NHY editorial content in `src/lib/nhy` and reusable site UI in `src/components/nhy`; route files declare individual pages so all corporate content has a distinct URL.
 - Validate enquiries with shared Zod schemas and save only inside server functions using the generated admin client; private enquiries must never have visitor read access.
 - Send enquiry alerts with the owner notification service after saving; this preserves submissions when an email cannot send.
+
+- Use GSAP with ScrollTrigger and Lenis as the sole smooth-scroll engine for NHY editorial motion; initialize in effects, clean up on navigation, and bypass for reduced motion and touch scrolling.
