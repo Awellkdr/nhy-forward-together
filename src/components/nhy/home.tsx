@@ -136,7 +136,7 @@ function CurvedCarousel() {
               <div>
                 <span>{b.tag}</span>
                 <h3>{b.name}</h3>
-                <SiteLink href="/brands" aria-label={`Explore ${b.name}`}>
+                <SiteLink href="/brands">
                   <ArrowUpRight size={25} />
                 </SiteLink>
               </div>
@@ -305,9 +305,8 @@ export function Home() {
       }
       const context = gsap.context(() => {
         gsap.from(".nhy-opening h1 span", {
-          y: 42,
-          opacity: 0.3,
-          duration: 1,
+          y: 12,
+          duration: 0.65,
           stagger: 0.1,
           ease: "power3.out",
         });
@@ -324,14 +323,13 @@ export function Home() {
           .forEach((el) =>
             gsap.from(el, {
               y: 32,
-              opacity: 0.45,
               duration: 0.8,
               ease: "power3.out",
               scrollTrigger: { trigger: el, start: "top 90%" },
             }),
           );
         gsap.from(".story-copy", {
-          opacity: 0.35,
+          opacity: 0.8,
           scrollTrigger: {
             trigger: ".story-section",
             start: "top 80%",
