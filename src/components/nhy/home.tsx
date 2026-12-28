@@ -136,7 +136,7 @@ function CurvedCarousel() {
               <div>
                 <span>{b.tag}</span>
                 <h3>{b.name}</h3>
-                <SiteLink href="/brands">
+                <SiteLink href="/brands" aria-label={`Discover ${b.name}`}>
                   <ArrowUpRight size={25} />
                 </SiteLink>
               </div>
@@ -174,18 +174,27 @@ function BusinessPanels() {
   return (
     <div className="business-panels">
       {sectors.map((s, i) => (
-        <article className="business-panel" data-open={active === i} key={s.path}>
+        <article
+          className="business-panel"
+          data-open={active === i}
+          key={s.path}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setActive(i);
+          }}
+        >
           <button
             className="panel-trigger"
             aria-expanded={active === i}
             aria-controls={`business-panel-${i}`}
             onClick={() => setActive(i)}
+            onFocus={() => setActive(i)}
           >
             <span className="panel-number">0{i + 1}</span>
             <span>{s.category}</span>
             {active === i ? <Minus size={20} /> : <Plus size={20} />}
           </button>
-          <div id={`business-panel-${i}`} className="panel-content" hidden={active !== i}>
+          <div className="panel-reveal" inert={active !== i} aria-hidden={active !== i}>
+          <div id={`business-panel-${i}`} className="panel-content">
             <img
               src={s.image}
               alt={`Illustrative ${s.category.toLowerCase()} setting`}
@@ -201,8 +210,78 @@ function BusinessPanels() {
               </SiteLink>
             </div>
           </div>
+          </div>
         </article>
       ))}
+    </div>
+  );
+}
+const workingPhotos = [
+  { image: photos.cafe, label: "Illustrative contemporary café interior" },
+  { image: photos.catering, label: "Illustrative banquet setting" },
+  { image: photos.beauty, label: "Illustrative beauty retail detail" },
+];
+function WorkingPhotoDeck() {
+  const [active, setActive] = useState(0);
+  const [drag, setDrag] = useState({ x: 0, y: 0, moving: false });
+  const origin = useRef<{ x: number; y: number; id: number } | null>(null);
+  const cycle = () => setActive((n) => (n + 1) % workingPhotos.length);
+  return (
+    <div className="execution-image photo-stack" aria-label="Our way of working photo deck">
+      <div className="deck-cards">
+        {workingPhotos.map((photo, i) => {
+          const position = (i - active + workingPhotos.length) % workingPhotos.length;
+          const top = position === 0;
+          return (
+            <div
+              key={photo.label}
+              className="deck-card"
+              data-top={top}
+              data-dragging={top && drag.moving}
+              style={{
+                "--deck-position": position,
+                "--drag-x": `${top ? drag.x : 0}px`,
+                "--drag-y": `${top ? drag.y : 0}px`,
+                zIndex: 3 - position,
+              } as CSSProperties}
+              onPointerDown={(e) => {
+                if (!top || e.button !== 0) return;
+                origin.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+                e.currentTarget.setPointerCapture(e.pointerId);
+                setDrag({ x: 0, y: 0, moving: true });
+              }}
+              onPointerMove={(e) => {
+                const start = origin.current;
+                if (!top || !start || start.id !== e.pointerId) return;
+                setDrag({ x: e.clientX - start.x, y: e.clientY - start.y, moving: true });
+              }}
+              onPointerUp={(e) => {
+                const start = origin.current;
+                if (!top || !start) return;
+                if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 90) cycle();
+                origin.current = null;
+                setDrag({ x: 0, y: 0, moving: false });
+              }}
+              onPointerCancel={() => {
+                origin.current = null;
+                setDrag({ x: 0, y: 0, moving: false });
+              }}
+              onLostPointerCapture={() => {
+                origin.current = null;
+                setDrag({ x: 0, y: 0, moving: false });
+              }}
+            >
+              <img src={photo.image} alt={photo.label} width="720" height="480" loading="lazy" draggable={false} />
+            </div>
+          );
+        })}
+      </div>
+      <div className="deck-controls">
+        <span>Drag a photo to explore</span>
+        <button type="button" onClick={cycle} aria-label="Next working photo"><ArrowRight size={20} /></button>
+      </div>
+      <span className="deck-status" aria-live="polite">{workingPhotos[active]?.label} · {active + 1} / 3</span>
+      <span>Built around the people we serve.</span>
     </div>
   );
 }
@@ -337,10 +416,8 @@ export function Home() {
             scrub: true,
           },
         });
-        gsap.from(".photo-stack img", {
-          rotation: 0,
+        gsap.from(".deck-cards", {
           y: 55,
-          stagger: 0.12,
           scrollTrigger: {
             trigger: ".photo-stack",
             start: "top 85%",
@@ -441,30 +518,7 @@ export function Home() {
         <BusinessPanels />
       </section>
       <section className="execution-section container">
-        <div className="execution-image photo-stack">
-          <img
-            src={photos.beauty}
-            alt="Illustrative beauty retail detail"
-            width="720"
-            height="480"
-            loading="lazy"
-          />
-          <img
-            src={photos.catering}
-            alt="Illustrative banquet setting"
-            width="720"
-            height="480"
-            loading="lazy"
-          />
-          <img
-            src={photos.cafe}
-            alt="Illustrative contemporary café interior"
-            width="1536"
-            height="1024"
-            loading="lazy"
-          />
-          <span>Built around the people we serve.</span>
-        </div>
+        <WorkingPhotoDeck />
         <div className="execution-copy">
           <span className="section-label">Our way of working</span>
           <h2>
