@@ -30,7 +30,7 @@ export function Header() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <header className="site-header">
+      <header className="site-header" data-inner-page={location.pathname !== "/"}>
         <div className="header-inner">
           <SiteLink href="/" className="brand">
             <img src={logo.url} alt="NHY Group — Home" width="190" height="98" />
@@ -46,7 +46,10 @@ export function Header() {
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
-                    <NavigationMenuTrigger className="business-trigger">
+                    <NavigationMenuTrigger
+                      className="business-trigger"
+                      data-current={location.pathname.startsWith("/businesses")}
+                    >
                       Our Businesses
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>

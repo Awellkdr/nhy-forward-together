@@ -51,32 +51,6 @@ export function BusinessGrid({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-export function Conversation() {
-  return (
-    <section className="conversation">
-      <div className="container conversation-inner">
-        <div>
-          <span className="section-label">The next opportunity starts here</span>
-          <h2>
-            Let’s build
-            <br />
-            something together.
-          </h2>
-          <p>
-            Whether you are an international brand exploring Ethiopia, an organization seeking a
-            reliable service partner or a business looking to develop a new opportunity, we welcome
-            the conversation.
-          </p>
-          <SiteLink href="/partnerships" className="button button-primary" arrow>
-            Partner with NHY
-          </SiteLink>
-        </div>
-        <img src={mark.url} alt="" aria-hidden="true" width="310" height="310" />
-      </div>
-    </section>
-  );
-}
-
 const brandCards = [
   { name: "London Café", tag: "Hospitality · Since 1998", image: photos.cafe },
   { name: "M·A·C", tag: "Beauty & lifestyle", image: photos.beauty },
@@ -85,10 +59,11 @@ const brandCards = [
   { name: "PATIO Bar & Lounge", tag: "Hospitality & dining", image: photos.cafe },
 ];
 function CurvedCarousel() {
-  const [active, setActive] = useState(0);
-  const start = useRef(0);
-  const move = (step: number) =>
-    setActive((n) => (n + step + brandCards.length) % brandCards.length);
+  const [position, setPosition] = useState(0);
+  const active = ((position % brandCards.length) + brandCards.length) % brandCards.length;
+  const start = useRef<number | null>(null);
+  const lastWheel = useRef(0);
+  const move = (step: number) => setPosition((n) => n + step);
   return (
     <section className="nhy-brand-stage" aria-label="Our brands and partners">
       <div className="container section-heading">
@@ -106,25 +81,52 @@ function CurvedCarousel() {
         </p>
       </div>
       <div
-        className="arc-carousel"
+        className="arc-carousel brand-wall"
         aria-roledescription="carousel"
+        aria-label="Brand image wall"
+        data-lenis-prevent
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            move(e.key === "ArrowRight" ? 1 : -1);
+          }
+        }}
+        onWheel={(e) => {
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+          const now = performance.now();
+          if (now - lastWheel.current > 450 && Math.abs(e.deltaX) > 12) {
+            move(e.deltaX > 0 ? 1 : -1);
+            lastWheel.current = now;
+          }
+        }}
         onPointerDown={(e) => {
           start.current = e.clientX;
+          e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerUp={(e) => {
+          if (start.current === null) return;
           const delta = e.clientX - start.current;
           if (Math.abs(delta) > 60) move(delta > 0 ? -1 : 1);
+          start.current = null;
+        }}
+        onPointerCancel={() => {
+          start.current = null;
         }}
       >
-        {brandCards.map((b, i) => {
-          const offset = ((i - active + 7) % 5) - 2;
+        {[-3, -2, -1, 0, 1, 2, 3].map((offset) => {
+          const index = position + offset;
+          const b =
+            brandCards[((index % brandCards.length) + brandCards.length) % brandCards.length];
+          if (!b) return null;
           return (
             <article
-              key={b.name}
+              key={index}
               className="arc-card"
               data-active={offset === 0}
               style={{ "--arc-offset": offset } as CSSProperties}
               aria-label={b.name}
+              aria-hidden={Math.abs(offset) > 2}
             >
               <img
                 src={b.image}
@@ -132,14 +134,11 @@ function CurvedCarousel() {
                 loading="lazy"
                 width="720"
                 height="480"
+                draggable={false}
               />
-              <div>
-                <span>{b.tag}</span>
+              <div className="brand-card-footer">
                 <h3>{b.name}</h3>
-                <SiteLink href="/brands">
-                  <span className="sr-only">Discover {b.name}</span>
-                  <ArrowUpRight size={25} />
-                </SiteLink>
+                <span>{b.tag.split(" ·")[0]}</span>
               </div>
             </article>
           );
@@ -160,12 +159,6 @@ function CurvedCarousel() {
         <SiteLink href="/brands" className="text-link" arrow>
           Discover Our Brands
         </SiteLink>
-      </div>
-      <div className="container brands-bottom">
-        <span>Homegrown concepts. International relationships.</span>
-        <div className="arc-progress" aria-hidden="true">
-          <span style={{ transform: `translateX(${active * 100}%)` }} />
-        </div>
       </div>
     </section>
   );

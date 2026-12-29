@@ -16,7 +16,12 @@ export function SiteLink({
   onClick?: () => void;
 }) {
   return (
-    <Link {...normalizeLink(href)} className={className} onClick={onClick}>
+    <Link
+      {...normalizeLink(href)}
+      activeOptions={{ exact: true }}
+      className={className}
+      onClick={onClick}
+    >
       {children}
       {arrow && <ArrowUpRight size={18} aria-hidden="true" />}
     </Link>

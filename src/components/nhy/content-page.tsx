@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { pageCopy, photos, type ContentPath } from "@/lib/nhy/site";
-import mark from "@/assets/nhy-group-symbol.asset.json";
+import mark from "@/assets/nhy-group-vector-symbol.asset.json";
 import { SiteLink } from "./link";
 import { EnquiryForm } from "./enquiry-form";
-import { BusinessGrid, Conversation } from "./home";
+import { BusinessGrid } from "./home";
 function Inline({ text }: { text: string }) {
   return (
     <>
@@ -102,6 +103,38 @@ export function ContentPage({
   path: ContentPath;
   initialTopic?: string;
 }) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let disposed = false;
+    let cleanup = () => {};
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (disposed) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const context = gsap.context(() => {
+          gsap.from(".page-hero h1", { y: 18, duration: 0.7, ease: "power3.out" });
+          gsap.utils.toArray<HTMLElement>(".content-section h2, .form-section h2").forEach((el) => {
+            gsap.from(el, {
+              y: 24,
+              duration: 0.7,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 90%" },
+            });
+          });
+        }, root);
+        const refresh = () => {
+          if (!disposed) ScrollTrigger.refresh();
+        };
+        void document.fonts.ready.then(refresh);
+        cleanup = () => context.revert();
+      },
+    );
+    return () => {
+      disposed = true;
+      cleanup();
+    };
+  }, [path]);
   const p = pageCopy[path];
   const isForm = path === "/contact" || path === "/partnerships" || path === "/businesses/catering";
   const photo = path.includes("hospitality")
@@ -119,7 +152,7 @@ export function ContentPage({
               : photos.city;
   const formal = path === "/brands" || path === "/contact" || path === "/partnerships";
   return (
-    <>
+    <div className={`nhy-inner ${formal ? "inner-abstract" : "inner-photographic"}`} ref={root}>
       <section className={`page-hero container ${formal ? "abstract-hero" : ""}`}>
         <div>
           <div className="breadcrumb">
@@ -190,7 +223,12 @@ export function ContentPage({
               key={s.id}
             >
               <div className="container content-section-grid">
-                <h2>{s.heading}</h2>
+                <div className="content-section-title">
+                  <span className="chapter-number">
+                    {String(i + 1).padStart(2, "0")} / {p.eyebrow}
+                  </span>
+                  <h2>{s.heading}</h2>
+                </div>
                 <div className="content-body">
                   <BodyCopy body={s.body} path={path} />
                 </div>
@@ -253,11 +291,10 @@ export function ContentPage({
           />
         </section>
       )}
-      {!isForm && path != "/careers" && <Conversation />}
       <div className="imagery-note container">
         Photography is AI-generated and illustrative. Content awaits final business and legal
         approval.
       </div>
-    </>
+    </div>
   );
 }

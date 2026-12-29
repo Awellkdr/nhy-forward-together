@@ -1,17 +1,18 @@
 import mark from "@/assets/nhy-group-vector-white.asset.json";
+import symbol from "@/assets/nhy-group-vector-symbol.asset.json";
 import { SiteLink } from "./link";
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-invitation">
-        <span className="section-label">The next opportunity starts here</span>
-        <div>
+        <div className="footer-invitation-copy">
+          <span className="section-label">The next opportunity starts here</span>
           <h2>
             Let’s build
             <br />
             something together.
           </h2>
-          <div>
+          <div className="footer-invitation-detail">
             <p>
               Whether you are an international brand exploring Ethiopia, an organization seeking a
               reliable service partner or a business looking to develop a new opportunity, we
@@ -22,6 +23,14 @@ export function Footer() {
             </SiteLink>
           </div>
         </div>
+        <img
+          className="footer-ray"
+          src={symbol.url}
+          alt=""
+          aria-hidden="true"
+          width="365"
+          height="428"
+        />
       </div>
       <div className="container footer-grid">
         <div className="footer-brand">
