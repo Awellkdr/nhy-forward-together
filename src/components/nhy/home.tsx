@@ -136,7 +136,8 @@ function CurvedCarousel() {
               <div>
                 <span>{b.tag}</span>
                 <h3>{b.name}</h3>
-                <SiteLink href="/brands" aria-label={`Discover ${b.name}`}>
+                <SiteLink href="/brands">
+                  <span className="sr-only">Discover {b.name}</span>
                   <ArrowUpRight size={25} />
                 </SiteLink>
               </div>
@@ -178,7 +179,7 @@ function BusinessPanels() {
           className="business-panel"
           data-open={active === i}
           key={s.path}
-          onPointerEnter={(e) => {
+          onPointerMove={(e) => {
             if (e.pointerType === "mouse") setActive(i);
           }}
         >
@@ -194,22 +195,22 @@ function BusinessPanels() {
             {active === i ? <Minus size={20} /> : <Plus size={20} />}
           </button>
           <div className="panel-reveal" inert={active !== i} aria-hidden={active !== i}>
-          <div id={`business-panel-${i}`} className="panel-content">
-            <img
-              src={s.image}
-              alt={`Illustrative ${s.category.toLowerCase()} setting`}
-              width="720"
-              height="480"
-              loading="lazy"
-            />
-            <div>
-              <h3>{s.name}</h3>
-              <p>{s.description}</p>
-              <SiteLink href={s.path} className="text-link" arrow>
-                Explore {s.category}
-              </SiteLink>
+            <div id={`business-panel-${i}`} className="panel-content">
+              <img
+                src={s.image}
+                alt={`Illustrative ${s.category.toLowerCase()} setting`}
+                width="720"
+                height="480"
+                loading="lazy"
+              />
+              <div>
+                <h3>{s.name}</h3>
+                <p>{s.description}</p>
+                <SiteLink href={s.path} className="text-link" arrow>
+                  Explore {s.category}
+                </SiteLink>
+              </div>
             </div>
-          </div>
           </div>
         </article>
       ))}
@@ -238,12 +239,14 @@ function WorkingPhotoDeck() {
               className="deck-card"
               data-top={top}
               data-dragging={top && drag.moving}
-              style={{
-                "--deck-position": position,
-                "--drag-x": `${top ? drag.x : 0}px`,
-                "--drag-y": `${top ? drag.y : 0}px`,
-                zIndex: 3 - position,
-              } as CSSProperties}
+              style={
+                {
+                  "--deck-position": position,
+                  "--drag-x": `${top ? drag.x : 0}px`,
+                  "--drag-y": `${top ? drag.y : 0}px`,
+                  zIndex: 3 - position,
+                } as CSSProperties
+              }
               onPointerDown={(e) => {
                 if (!top || e.button !== 0) return;
                 origin.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
@@ -271,16 +274,27 @@ function WorkingPhotoDeck() {
                 setDrag({ x: 0, y: 0, moving: false });
               }}
             >
-              <img src={photo.image} alt={photo.label} width="720" height="480" loading="lazy" draggable={false} />
+              <img
+                src={photo.image}
+                alt={photo.label}
+                width="720"
+                height="480"
+                loading="lazy"
+                draggable={false}
+              />
             </div>
           );
         })}
       </div>
       <div className="deck-controls">
         <span>Drag a photo to explore</span>
-        <button type="button" onClick={cycle} aria-label="Next working photo"><ArrowRight size={20} /></button>
+        <button type="button" onClick={cycle} aria-label="Next working photo">
+          <ArrowRight size={20} />
+        </button>
       </div>
-      <span className="deck-status" aria-live="polite">{workingPhotos[active]?.label} · {active + 1} / 3</span>
+      <span className="deck-status" aria-live="polite">
+        {workingPhotos[active]?.label} · {active + 1} / 3
+      </span>
       <span>Built around the people we serve.</span>
     </div>
   );

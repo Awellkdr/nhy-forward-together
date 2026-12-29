@@ -1746,10 +1746,10 @@ textarea:focus-visible,
   letter-spacing: 0;
 }
 .nhy-opening h1 {
-  font-size: clamp(52px, 7.8vw, 120px);
-  line-height: 0.98;
+  font-size: clamp(40px, 5.2vw, 78px);
+  line-height: 1.06;
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   text-wrap: initial;
 }
 .nhy-opening h1 span {
@@ -1888,57 +1888,68 @@ textarea:focus-visible,
   max-width: 440px;
 }
 .arc-carousel {
+  --arc-width: clamp(480px, 55vw, 820px);
   position: relative;
-  height: 520px;
-  margin-top: 20px;
+  height: clamp(380px, 39vw, 560px);
+  margin-top: 32px;
   touch-action: pan-y;
+  overflow: clip;
 }
 .arc-card {
   position: absolute;
-  width: 350px;
-  left: calc(50% - 175px);
-  top: 35px;
-  background: var(--background);
-  color: var(--foreground);
-  padding: 10px;
-  border-radius: 8px;
-  transform: translateX(calc(var(--arc-offset) * 370px))
-    translateY(calc(var(--arc-offset) * var(--arc-offset) * 26px))
-    rotate(calc(var(--arc-offset) * 8deg));
-  transition: transform 0.75s var(--ease-out);
+  width: var(--arc-width);
+  aspect-ratio: 2.15;
+  left: calc(50% - var(--arc-width) / 2);
+  top: 22px;
+  overflow: hidden;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 10px;
+  transform: translateX(calc(var(--arc-offset) * (var(--arc-width) + 28px)))
+    translateY(calc(var(--arc-offset) * var(--arc-offset) * 32px))
+    rotate(calc(var(--arc-offset) * 6deg));
+  transition: transform 0.8s var(--ease-out);
 }
 .arc-card[data-active="true"] {
   z-index: 3;
 }
 .arc-card img {
   width: 100%;
-  height: 285px;
+  height: 100%;
+  position: absolute;
+  inset: 0;
   object-fit: cover;
-  border-radius: 4px;
 }
 .arc-card > div {
-  padding: 18px 10px 14px;
-  position: relative;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding: 30px;
+  background: linear-gradient(transparent 35%, var(--photo-shade));
 }
 .arc-card span {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--muted-foreground);
+  color: inherit;
 }
 .arc-card h3 {
-  font-size: 27px;
+  font-size: clamp(26px, 3vw, 42px);
   margin-top: 8px;
-  padding-right: 24px;
+  padding-right: 52px;
 }
 .arc-card a {
   position: absolute;
-  right: 4px;
-  bottom: 8px;
+  right: 24px;
+  bottom: 30px;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  border: 1px solid var(--editorial-line);
+  border-radius: 50%;
 }
 .arc-controls {
   display: flex;
@@ -2006,7 +2017,11 @@ textarea:focus-visible,
   border-bottom: 1px solid var(--border);
 }
 .business-panel {
-  flex: 0 0 76px;
+  flex: 0 1 76px;
+  overflow: hidden;
+  transition:
+    flex-grow 0.65s var(--ease-out),
+    background 0.4s;
   border-right: 1px solid var(--border);
   display: flex;
   min-width: 0;
@@ -2016,7 +2031,7 @@ textarea:focus-visible,
   border-left: 1px solid var(--border);
 }
 .business-panel[data-open="true"] {
-  flex: 1;
+  flex: 1 1 76px;
   background: var(--background);
 }
 .panel-trigger {
@@ -2051,7 +2066,26 @@ textarea:focus-visible,
   color: var(--secondary-foreground);
   border-color: transparent;
 }
+.panel-reveal {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.business-panel[data-open="true"] .panel-reveal {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.4s 0.15s,
+    visibility 0s;
+}
 .panel-content {
+  width: 100%;
+  min-width: 280px;
   flex: 1;
   min-width: 0;
   padding: 24px 24px 28px 0;
@@ -2084,27 +2118,70 @@ textarea:focus-visible,
   overflow: visible;
   background: none;
 }
-.photo-stack img {
+.deck-cards {
+  position: absolute;
+  inset: 0 0 100px;
+}
+.deck-card {
   position: absolute;
   width: 76%;
-  height: 74%;
-  object-fit: cover;
-  top: 10%;
+  height: 88%;
+  top: 6%;
   left: 9%;
   border: 8px solid var(--background);
   border-radius: 6px;
   box-shadow: 0 15px 35px oklch(0.239 0.002 17 / 0.13);
+  transform: translate(var(--drag-x), var(--drag-y)) translateX(calc(var(--deck-position) * 18px))
+    rotate(calc(-3deg + var(--deck-position) * 8deg));
+  transition: transform 0.55s var(--ease-out);
+  overflow: hidden;
 }
-.photo-stack img:nth-child(1) {
-  transform: rotate(-12deg) translateX(-25px);
+.deck-card[data-top="true"] {
+  cursor: grab;
+  touch-action: pan-y;
 }
-.photo-stack img:nth-child(2) {
-  transform: rotate(10deg) translateX(28px);
+.deck-card[data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
 }
-.photo-stack img:nth-child(3) {
-  transform: rotate(-3deg);
+.deck-card img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+  border: none;
+  transform: none;
+}
+.deck-controls {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+.deck-controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--foreground);
+  background: var(--background);
+}
+.photo-stack > .deck-status {
+  position: absolute;
+  bottom: 38px;
+  font-size: 11px;
 }
 .photo-stack > span {
+  position: absolute;
   color: var(--foreground);
   bottom: 0;
   left: 9%;
@@ -2228,7 +2305,7 @@ html.lenis body {
     margin-bottom: 25px;
   }
   .nhy-opening h1 {
-    font-size: clamp(39px, 8.7vw, 66px);
+    font-size: clamp(30px, 7.4vw, 54px);
     letter-spacing: -0.045em;
   }
   .opening-bottom {
@@ -2287,21 +2364,22 @@ html.lenis body {
     gap: 24px;
   }
   .arc-carousel {
-    height: 420px;
-    margin-top: 0;
+    --arc-width: 82vw;
+    height: 260px;
+    margin-top: 15px;
   }
   .arc-card {
-    width: 260px;
-    left: calc(50% - 130px);
-    transform: translateX(calc(var(--arc-offset) * 282px))
-      translateY(calc(var(--arc-offset) * var(--arc-offset) * 20px))
-      rotate(calc(var(--arc-offset) * 7deg));
+    aspect-ratio: 1.8;
   }
-  .arc-card img {
-    height: 220px;
+  .arc-card > div {
+    padding: 20px;
   }
   .arc-card h3 {
     font-size: 23px;
+  }
+  .arc-card a {
+    right: 14px;
+    bottom: 18px;
   }
   .arc-controls {
     flex-wrap: wrap;
@@ -2349,8 +2427,29 @@ html.lenis body {
     text-align: left;
     font-size: 22px;
   }
+  .panel-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 0.55s var(--ease-out),
+      opacity 0.3s,
+      visibility 0.55s;
+  }
+  .business-panel[data-open="true"] .panel-reveal {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.55s var(--ease-out),
+      opacity 0.4s,
+      visibility 0s;
+  }
   .panel-content {
-    padding: 0 12px 28px;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 12px;
+  }
+  .panel-content > div {
+    padding-bottom: 28px;
   }
   .panel-content img {
     height: 220px;
@@ -2408,6 +2507,10 @@ html.lenis body {
     scroll-behavior: auto;
   }
   .arc-card,
+  .deck-card,
+  .business-panel,
+  .panel-reveal,
+  .business-panel[data-open="true"] .panel-reveal,
   .arc-progress span {
     transition: none;
   }
