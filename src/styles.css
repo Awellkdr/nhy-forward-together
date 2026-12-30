@@ -1746,7 +1746,7 @@ textarea:focus-visible,
   letter-spacing: 0;
 }
 .nhy-opening h1 {
-  font-size: clamp(40px, 5.2vw, 78px);
+  font-size: clamp(40px, 5vw, 76px);
   line-height: 1.06;
   font-weight: 500;
   letter-spacing: -0.045em;
@@ -1760,19 +1760,19 @@ textarea:focus-visible,
 }
 .opening-bottom {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  margin-top: 36px;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 24px;
   align-items: end;
 }
 .opening-bottom p {
-  max-width: 570px;
+  max-width: 900px;
   font-size: 18px;
   color: var(--foreground);
 }
 .opening-bottom > div {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   gap: 26px;
 }
@@ -2205,7 +2205,7 @@ textarea:focus-visible,
   background: var(--secondary);
   color: var(--secondary-foreground);
   border-radius: 10px;
-  padding: 35px 10px;
+  padding: clamp(28px, 4vw, 56px);
 }
 .nhy-home .glance-grid > div {
   border-color: var(--editorial-line);
@@ -2521,7 +2521,7 @@ html.lenis body {
   --arc-width: clamp(230px, 23vw, 370px);
   --arc-gap: clamp(14px, 1.6vw, 26px);
   height: clamp(330px, 31vw, 470px);
-  margin-top: 46px;
+  margin-top: 72px;
   perspective: 1200px;
   perspective-origin: 50% 42%;
   transform-style: preserve-3d;
@@ -2548,9 +2548,7 @@ html.lenis body {
     translateZ(calc(var(--arc-offset) * var(--arc-offset) * 18px))
     rotateY(calc(var(--arc-offset) * -12deg))
     scale(calc(0.92 + var(--arc-offset) * var(--arc-offset) * 0.025));
-  transition:
-    transform 0.85s var(--ease-out),
-    opacity 0.45s;
+  transition: none;
   user-select: none;
 }
 .nhy-brand-stage .brand-wall .arc-card[aria-hidden="true"] {
@@ -2591,6 +2589,41 @@ html.lenis body {
 }
 .nhy-brand-stage .arc-controls {
   margin-top: 20px;
+}
+.brand-title-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.brand-title-row .section-label {
+  margin: 0;
+  text-align: center;
+}
+.brand-title-row button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--editorial-line);
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+.brand-title-row button:hover {
+  background: var(--background);
+  color: var(--primary);
+}
+.nhy-home .glance-heading {
+  color: var(--foreground);
+}
+.nhy-home .glance-heading .section-label {
+  color: var(--primary);
+}
+.count-number {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
 }
 .nhy-home .business-panels {
   min-height: 0;

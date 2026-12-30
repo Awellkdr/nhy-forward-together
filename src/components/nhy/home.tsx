@@ -60,15 +60,74 @@ const brandCards = [
 ];
 function CurvedCarousel() {
   const [position, setPosition] = useState(0);
-  const active = ((position % brandCards.length) + brandCards.length) % brandCards.length;
+  const [playing, setPlaying] = useState(false);
+  const [held, setHeld] = useState(false);
+  const wall = useRef<HTMLDivElement>(null);
+  const current = useRef(0);
+  const target = useRef(0);
+  const base = Math.floor(position);
+  const active =
+    ((Math.round(position) % brandCards.length) + brandCards.length) % brandCards.length;
   const start = useRef<number | null>(null);
   const lastWheel = useRef(0);
-  const move = (step: number) => setPosition((n) => n + step);
+  const move = (step: number) => {
+    setPlaying(false);
+    target.current = Math.round(current.current) + step;
+  };
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlaying(!preference.matches);
+    const change = () => setPlaying(!preference.matches);
+    preference.addEventListener("change", change);
+    return () => preference.removeEventListener("change", change);
+  }, []);
+  useEffect(() => {
+    const element = wall.current;
+    if (!element) return;
+    let frame = 0;
+    let previous = 0;
+    let visible = false;
+    const tick = (time: number) => {
+      const seconds = Math.min((time - previous) / 1000, 0.05);
+      previous = time;
+      if (visible && !document.hidden && !held) {
+        if (playing) target.current += seconds * 0.15;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        current.current += reduced
+          ? target.current - current.current
+          : (target.current - current.current) * (1 - Math.exp(-seconds * 9));
+        setPosition(current.current);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      if (visible && !frame) frame = requestAnimationFrame(tick);
+      if (!visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        previous = 0;
+      }
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [playing, held]);
   return (
     <section className="nhy-brand-stage" aria-label="Our brands and partners">
+      <div className="container brand-title-row">
+        <button type="button" onClick={() => move(-1)} aria-label="Previous brand">
+          <ArrowLeft size={22} />
+        </button>
+        <span className="section-label">Our brands & partners</span>
+        <button type="button" onClick={() => move(1)} aria-label="Next brand">
+          <ArrowRight size={22} />
+        </button>
+      </div>
       <div className="container section-heading">
         <div>
-          <span className="section-label">Our brands & partners</span>
           <h2>
             International partnerships.
             <br />
@@ -82,10 +141,15 @@ function CurvedCarousel() {
       </div>
       <div
         className="arc-carousel brand-wall"
+        ref={wall}
         aria-roledescription="carousel"
         aria-label="Brand image wall"
         data-lenis-prevent
         tabIndex={0}
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault();
@@ -101,6 +165,7 @@ function CurvedCarousel() {
           }
         }}
         onPointerDown={(e) => {
+          setPlaying(false);
           start.current = e.clientX;
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
@@ -115,7 +180,8 @@ function CurvedCarousel() {
         }}
       >
         {[-3, -2, -1, 0, 1, 2, 3].map((offset) => {
-          const index = position + offset;
+          const index = base + offset;
+          const distance = index - position;
           const b =
             brandCards[((index % brandCards.length) + brandCards.length) % brandCards.length];
           if (!b) return null;
@@ -123,10 +189,15 @@ function CurvedCarousel() {
             <article
               key={index}
               className="arc-card"
-              data-active={offset === 0}
-              style={{ "--arc-offset": offset } as CSSProperties}
+              data-active={Math.abs(distance) < 0.5}
+              style={
+                {
+                  "--arc-offset": distance,
+                  opacity: Math.min(1, Math.max(0, 3 - Math.abs(distance))),
+                } as CSSProperties
+              }
               aria-label={b.name}
-              aria-hidden={Math.abs(offset) > 2}
+              aria-hidden={Math.abs(distance) > 2.5}
             >
               <img
                 src={b.image}
@@ -145,15 +216,14 @@ function CurvedCarousel() {
         })}
       </div>
       <div className="container arc-controls">
-        <div>
-          <button onClick={() => move(-1)} aria-label="Previous brand">
-            <ArrowLeft size={20} />
-          </button>
-          <button onClick={() => move(1)} aria-label="Next brand">
-            <ArrowRight size={20} />
-          </button>
-        </div>
-        <span className="arc-status" aria-live="polite">
+        <button
+          type="button"
+          onClick={() => setPlaying((value) => !value)}
+          aria-label={playing ? "Pause brand wall" : "Play brand wall"}
+        >
+          {playing ? <Pause size={20} /> : <Play size={20} />}
+        </button>
+        <span className="arc-status" aria-live={playing ? "off" : "polite"}>
           {brandCards[active]?.name} <small>{String(active + 1).padStart(2, "0")} / 05</small>
         </span>
         <SiteLink href="/brands" className="text-link" arrow>
@@ -367,6 +437,46 @@ function TemporaryFilm() {
     </section>
   );
 }
+function CountUp({ value, grouping = true }: { value: number; grouping?: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        let start: number | null = null;
+        const tick = (time: number) => {
+          start ??= time;
+          const progress = Math.min((time - start) / 1500, 1);
+          element.textContent = Math.round(value * (1 - Math.pow(1 - progress, 3))).toLocaleString(
+            "en-US",
+            { useGrouping: grouping },
+          );
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value, grouping]);
+  return (
+    <b
+      ref={ref}
+      className="count-number"
+      aria-label={value.toLocaleString("en-US", { useGrouping: grouping })}
+    >
+      {value.toLocaleString("en-US", { useGrouping: grouping })}
+    </b>
+  );
+}
 export function Home() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -452,13 +562,8 @@ export function Home() {
   return (
     <div className="nhy-home" ref={root}>
       <section className="nhy-opening container">
-        <div className="opening-top">
-          <span>Ethiopia · Built for growth</span>
-          <a href="#our-story">Discover NHY ↓</a>
-        </div>
         <h1>
-          <span>Global Brands.</span>
-          <span>Local Expertise.</span>
+          <span>Global Brands. Local Expertise.</span>
           <span className="opening-accent">Regional Ambition.</span>
         </h1>
         <div className="opening-bottom">
@@ -578,8 +683,8 @@ export function Home() {
           </SiteLink>
         </div>
       </section>
-      <section className="glance-section">
-        <div className="container">
+      <section className="glance-section container" aria-label="NHY at a glance">
+        <div>
           <div className="glance-heading">
             <span className="section-label">NHY at a glance</span>
             <span>A heritage of service. A portfolio of possibility.</span>
@@ -587,31 +692,33 @@ export function Home() {
           <div className="glance-grid">
             <div>
               <strong>
-                1998<span>Since</span>
+                <CountUp value={1998} grouping={false} />
+                <span>Since</span>
               </strong>
               <p>London Café’s hospitality heritage</p>
             </div>
             <div>
-              <strong>11</strong>
+              <strong>
+                <CountUp value={11} />
+              </strong>
               <p>London Café locations & partner-site cafés</p>
             </div>
             <div>
               <strong>
-                1,000<span>+</span>
+                <CountUp value={1000} />
+                <span>+</span>
               </strong>
               <p>London Café hospitality employees</p>
             </div>
             <div>
-              <strong>4</strong>
+              <strong>
+                <CountUp value={4} />
+              </strong>
               <p>Airport retail shops at Bole International Airport</p>
             </div>
           </div>
         </div>
       </section>
-      <div className="imagery-note container">
-        Photography and the temporary film are AI-generated illustrative stand-ins. Company facts
-        and brand relationships are subject to approval before publication.
-      </div>
     </div>
   );
 }

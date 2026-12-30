@@ -11,3 +11,5 @@
 - [ ] Refresh all inner-page openings and editorial sections; consolidate the arrow-right CTA in the footer.
 - [ ] Verify all pages, carousel, panels, forms, keyboard access and mobile layouts.
 - [ ] Await approved legal text and real contact details before public launch.
+
+- [x] Finish homepage two-line opening, automatic brand wall, aligned counting facts and remove bottom preview note; check desktop/mobile and reduced motion.
