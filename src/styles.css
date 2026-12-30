@@ -45,8 +45,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 @font-face {
-  font-family: "Clash Display";
-  src: url("/__l5e/assets-v1/f43ac360-2c67-4051-bb26-e822cf3c9177/clash-display.woff2")
+  font-family: "General Sans Variable";
+  src: url("/__l5e/assets-v1/2dcfb473-46f6-47d7-b20b-f05f5857257e/general-sans-variable.woff2")
     format("woff2");
   font-weight: 200 700;
   font-style: normal;
@@ -95,7 +95,7 @@ p {
 h1,
 h2,
 h3 {
-  font-family: "Clash Display", sans-serif;
+  font-family: "General Sans Variable", sans-serif;
   line-height: 1.06;
   font-weight: 500;
 }
@@ -472,7 +472,7 @@ textarea:focus-visible,
   display: flex;
   align-items: baseline;
   gap: 6px;
-  font-family: "Clash Display", sans-serif;
+  font-family: "General Sans Variable", sans-serif;
   font-size: clamp(50px, 5.8vw, 84px);
   font-weight: 500;
   line-height: 1.2;
@@ -884,7 +884,7 @@ textarea:focus-visible,
 }
 .defined-item strong {
   display: block;
-  font-family: "Clash Display", sans-serif;
+  font-family: "General Sans Variable", sans-serif;
   font-size: 24px;
   font-weight: 500;
   color: var(--foreground);
@@ -1818,7 +1818,7 @@ textarea:focus-visible,
   letter-spacing: 0.12em;
 }
 .film-caption span:last-child {
-  font-family: "Clash Display", sans-serif;
+  font-family: "General Sans Variable", sans-serif;
   font-size: clamp(24px, 3vw, 46px);
 }
 .film-control {
@@ -2048,7 +2048,7 @@ textarea:focus-visible,
 }
 .panel-trigger > span:nth-child(2) {
   writing-mode: vertical-rl;
-  font-family: "Clash Display", sans-serif;
+  font-family: "General Sans Variable", sans-serif;
   font-size: 24px;
   flex: 1;
 }
@@ -2518,9 +2518,9 @@ html.lenis body {
 
 /* Inward brand wall, compact business panels and refreshed inner-page openings. */
 .nhy-brand-stage .brand-wall {
-  --arc-width: clamp(230px, 23vw, 370px);
+  --arc-width: clamp(230px, 26vw, 430px);
   --arc-gap: clamp(14px, 1.6vw, 26px);
-  height: clamp(330px, 31vw, 470px);
+  height: calc(var(--arc-width) * 1.7 + 64px);
   margin-top: 72px;
   perspective: 1200px;
   perspective-origin: 50% 42%;
@@ -2537,7 +2537,7 @@ html.lenis body {
 }
 .nhy-brand-stage .brand-wall .arc-card {
   aspect-ratio: 0.82;
-  top: 8px;
+  top: 44px;
   border-radius: 6px;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -2552,7 +2552,6 @@ html.lenis body {
   user-select: none;
 }
 .nhy-brand-stage .brand-wall .arc-card[aria-hidden="true"] {
-  opacity: 0;
   pointer-events: none;
 }
 .nhy-brand-stage .brand-wall .arc-card img {
@@ -2588,7 +2587,7 @@ html.lenis body {
   white-space: nowrap;
 }
 .nhy-brand-stage .arc-controls {
-  margin-top: 20px;
+  margin-top: 36px;
 }
 .brand-title-row {
   display: grid;
@@ -2824,7 +2823,7 @@ html.lenis body {
   .nhy-brand-stage .brand-wall {
     --arc-width: 64vw;
     --arc-gap: 12px;
-    height: 375px;
+    height: calc(var(--arc-width) * 1.3 + 90px);
     margin-top: 28px;
   }
   .nhy-brand-stage .brand-wall .arc-card {
@@ -2933,5 +2932,119 @@ html.lenis body {
 @media (max-width: 760px) {
   .nhy-home .business-panel[data-open="true"] .panel-reveal {
     display: grid;
+  }
+}
+
+/* Refined open editorial page introductions and centered brand navigation. */
+.nhy-brand-stage .brand-title-row {
+  display: block;
+}
+.nhy-brand-stage .brand-title-row .section-label {
+  text-align: left;
+}
+.brand-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.nhy-brand-stage .arc-controls {
+  justify-content: center;
+  position: relative;
+  padding-bottom: 12px;
+}
+.nhy-brand-stage .arc-controls > .text-link {
+  position: absolute;
+  right: 0;
+}
+.nhy-inner .page-hero {
+  min-height: 0;
+  grid-template-columns: 1fr;
+  gap: 42px;
+  padding-block: 40px 72px;
+}
+.nhy-inner .page-hero > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  column-gap: clamp(32px, 6vw, 90px);
+  align-items: end;
+}
+.nhy-inner .breadcrumb {
+  grid-column: 1 / -1;
+  margin-bottom: 42px;
+}
+.nhy-inner .page-hero .section-label {
+  grid-column: 1 / -1;
+  margin-bottom: 18px;
+}
+.nhy-inner .page-hero h1 {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(40px, 5vw, 74px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.nhy-inner .page-intro p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.nhy-inner .page-intro p:first-child {
+  margin-top: 0;
+}
+.nhy-inner .page-hero-visual {
+  height: clamp(300px, 32vw, 460px);
+  border-radius: 8px;
+}
+.nhy-inner.inner-abstract .page-hero-visual {
+  height: clamp(220px, 22vw, 320px);
+}
+.nhy-inner.inner-abstract .page-hero-visual .large-mark {
+  width: 70%;
+  height: 190%;
+  right: -10%;
+  bottom: -50%;
+}
+.nhy-inner .page-hero .button {
+  justify-self: start;
+  margin-top: 24px;
+}
+.utility-page h1 {
+  line-height: 1.08;
+}
+@media (max-width: 760px) {
+  .brand-navigation {
+    gap: 12px;
+    width: 100%;
+  }
+  .brand-navigation .arc-status {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .brand-navigation button {
+    flex-shrink: 0;
+  }
+  .nhy-brand-stage .arc-controls {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .nhy-brand-stage .arc-controls > .text-link {
+    position: static;
+  }
+  .nhy-inner .page-hero > div:first-child {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .nhy-inner .page-hero {
+    gap: 28px;
+    padding-block: 28px 48px;
+  }
+  .nhy-inner .breadcrumb {
+    margin-bottom: 28px;
+  }
+  .nhy-inner .page-intro {
+    margin-top: 24px;
+  }
+  .nhy-inner .page-hero-visual {
+    height: 300px;
   }
 }

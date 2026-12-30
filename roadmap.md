@@ -13,3 +13,5 @@
 - [ ] Await approved legal text and real contact details before public launch.
 
 - [x] Finish homepage two-line opening, automatic brand wall, aligned counting facts and remove bottom preview note; check desktop/mobile and reduced motion.
+
+- [ ] Replace the heading font, fix brand-wall cropping and centered controls, and refresh inner-page headers; check desktop and mobile.

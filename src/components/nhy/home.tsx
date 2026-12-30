@@ -118,13 +118,7 @@ function CurvedCarousel() {
   return (
     <section className="nhy-brand-stage" aria-label="Our brands and partners">
       <div className="container brand-title-row">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous brand">
-          <ArrowLeft size={22} />
-        </button>
         <span className="section-label">Our brands & partners</span>
-        <button type="button" onClick={() => move(1)} aria-label="Next brand">
-          <ArrowRight size={22} />
-        </button>
       </div>
       <div className="container section-heading">
         <div>
@@ -193,7 +187,7 @@ function CurvedCarousel() {
               style={
                 {
                   "--arc-offset": distance,
-                  opacity: Math.min(1, Math.max(0, 3 - Math.abs(distance))),
+                  opacity: 1,
                 } as CSSProperties
               }
               aria-label={b.name}
@@ -216,16 +210,17 @@ function CurvedCarousel() {
         })}
       </div>
       <div className="container arc-controls">
-        <button
-          type="button"
-          onClick={() => setPlaying((value) => !value)}
-          aria-label={playing ? "Pause brand wall" : "Play brand wall"}
-        >
-          {playing ? <Pause size={20} /> : <Play size={20} />}
-        </button>
-        <span className="arc-status" aria-live={playing ? "off" : "polite"}>
-          {brandCards[active]?.name} <small>{String(active + 1).padStart(2, "0")} / 05</small>
-        </span>
+        <div className="brand-navigation">
+          <button type="button" onClick={() => move(-1)} aria-label="Previous brand">
+            <ArrowLeft size={22} />
+          </button>
+          <span className="arc-status" aria-live={playing ? "off" : "polite"}>
+            {brandCards[active]?.name} <small>{String(active + 1).padStart(2, "0")} / 05</small>
+          </span>
+          <button type="button" onClick={() => move(1)} aria-label="Next brand">
+            <ArrowRight size={22} />
+          </button>
+        </div>
         <SiteLink href="/brands" className="text-link" arrow>
           Discover Our Brands
         </SiteLink>
