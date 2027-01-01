@@ -15,3 +15,5 @@
 - [x] Finish homepage two-line opening, automatic brand wall, aligned counting facts and remove bottom preview note; check desktop/mobile and reduced motion.
 
 - [ ] Replace the heading font, fix brand-wall cropping and centered controls, and refresh inner-page headers; check desktop and mobile.
+
+- [ ] Finish live brand-wall dragging and clean edge geometry, orange pointer badge, responsive 3×2 Businesses grid, and page-specific editorial inner layouts; verify in one desktop/mobile pass.

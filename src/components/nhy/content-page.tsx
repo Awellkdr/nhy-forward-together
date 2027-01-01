@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { pageCopy, photos, type ContentPath } from "@/lib/nhy/site";
+import { pageCopy, photos, sectors, type ContentPath } from "@/lib/nhy/site";
 import mark from "@/assets/nhy-group-vector-symbol.asset.json";
 import { SiteLink } from "./link";
 import { EnquiryForm } from "./enquiry-form";
@@ -151,8 +151,30 @@ export function ContentPage({
               ? photos.healthcare
               : photos.city;
   const formal = path === "/brands" || path === "/contact" || path === "/partnerships";
+  const sectorIndex = sectors.findIndex((sector) => sector.path === path);
+  const nextSector = sectorIndex >= 0 ? sectors[(sectorIndex + 1) % sectors.length] : undefined;
+  const family = sectorIndex >= 0 ? "sector" : path.slice(1);
+  const sectionStyle = (id: string, i: number) => {
+    if (path === "/about") {
+      if (id === "story") return "editorial-story";
+      if (id === "purpose") return "tinted purpose-band";
+      if (id === "what-guides-us") return "principles-band";
+      if (id === "leadership") return "charcoal-band leadership-band";
+      return "orange-band milestone-band";
+    }
+    if (path === "/brands") return `brand-tier ${i % 2 === 0 ? "" : "tinted"}`;
+    if (path === "/investments") {
+      if (id === "our-growth-priorities") return "priorities-band";
+      if (id === "joint-ventures") return "tinted venture-band";
+      if (id === "ethiopia-first-regional-ambition") return "orange-band ambition-band";
+      return "charcoal-band approach-band";
+    }
+    if (path === "/partnerships") return i === 0 ? "principles-band" : "tinted";
+    if (sectorIndex >= 0) return `sector-chapter ${i === 1 ? "charcoal-band" : i === 2 ? "tinted" : ""}`;
+    return i % 2 === 1 ? "tinted" : "";
+  };
   return (
-    <div className={`nhy-inner ${formal ? "inner-abstract" : "inner-photographic"}`} ref={root}>
+    <div className={`nhy-inner editorial-inner page-${family} ${formal ? "inner-abstract" : "inner-photographic"}`} ref={root}>
       <section className={`page-hero container ${formal ? "abstract-hero" : ""}`}>
         <div>
           <div className="breadcrumb">
@@ -198,8 +220,16 @@ export function ContentPage({
             />
           )}
           <div className="page-angle" />
+          {sectorIndex >= 0 && <span className="hero-sector-number" aria-hidden="true">{String(sectorIndex + 1).padStart(2, "0")}</span>}
         </div>
       </section>
+      {p.sections.length > 2 && path !== "/businesses" && (
+        <nav className="chapter-navigation container" aria-label="On this page">
+          {p.sections.map((section, i) => (
+            <a href={`#${section.id}`} key={section.id}><span>{String(i + 1).padStart(2, "0")}</span>{section.heading}<ArrowUpRight size={16} /></a>
+          ))}
+        </nav>
+      )}
       {path === "/businesses" ? (
         <section className="container content-portfolio">
           <BusinessGrid />
@@ -218,7 +248,7 @@ export function ContentPage({
         <div className={`content-sections ${path === "/brands" ? "brand-sections" : ""}`}>
           {p.sections.map((s, i) => (
             <section
-              className={`content-section ${i % 3 === 1 ? "tinted" : ""}`}
+              className={`content-section ${sectionStyle(s.id, i)}`}
               id={s.id}
               key={s.id}
             >
@@ -232,6 +262,9 @@ export function ContentPage({
                 <div className="content-body">
                   <BodyCopy body={s.body} path={path} />
                 </div>
+                {sectorIndex >= 0 && i === 1 && (
+                  <div className="chapter-photo"><img src={photo} alt={`Illustrative ${p.eyebrow.toLowerCase()} setting`} loading="lazy" width="720" height="480" /></div>
+                )}
               </div>
             </section>
           ))}
@@ -291,10 +324,12 @@ export function ContentPage({
           />
         </section>
       )}
-      <div className="imagery-note container">
-        Photography is AI-generated and illustrative. Content awaits final business and legal
-        approval.
-      </div>
+      {nextSector && (
+        <nav className="next-sector container" aria-label="Next business">
+          <span className="section-label">Explore the next business</span>
+          <SiteLink href={nextSector.path}><span>{nextSector.name}</span><ArrowUpRight size={44} /></SiteLink>
+        </nav>
+      )}
     </div>
   );
 }

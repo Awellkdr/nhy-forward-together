@@ -54,9 +54,9 @@ export function BusinessGrid({ compact = false }: { compact?: boolean }) {
 const brandCards = [
   { name: "London Café", tag: "Hospitality · Since 1998", image: photos.cafe },
   { name: "M·A·C", tag: "Beauty & lifestyle", image: photos.beauty },
+  { name: "PATIO Bar & Lounge", tag: "Hospitality & dining", image: photos.cafe },
   { name: "Plaza Premium Lounge", tag: "Travel & hospitality", image: photos.airport },
   { name: "pace Restaurant", tag: "Hospitality & dining", image: photos.catering },
-  { name: "PATIO Bar & Lounge", tag: "Hospitality & dining", image: photos.cafe },
 ];
 function CurvedCarousel() {
   const [position, setPosition] = useState(0);
@@ -68,7 +68,7 @@ function CurvedCarousel() {
   const base = Math.floor(position);
   const active =
     ((Math.round(position) % brandCards.length) + brandCards.length) % brandCards.length;
-  const start = useRef<number | null>(null);
+  const start = useRef<{ x: number; position: number; lastX: number; time: number; velocity: number; id: number } | null>(null);
   const lastWheel = useRef(0);
   const move = (step: number) => {
     setPlaying(false);
@@ -90,8 +90,8 @@ function CurvedCarousel() {
     const tick = (time: number) => {
       const seconds = Math.min((time - previous) / 1000, 0.05);
       previous = time;
-      if (visible && !document.hidden && !held) {
-        if (playing) target.current += seconds * 0.15;
+      if (visible && !document.hidden && !start.current) {
+        if (playing && !held) target.current += seconds * 0.15;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         current.current += reduced
           ? target.current - current.current
@@ -138,6 +138,8 @@ function CurvedCarousel() {
         ref={wall}
         aria-roledescription="carousel"
         aria-label="Brand image wall"
+        role="region"
+        data-position={position.toFixed(3)}
         data-lenis-prevent
         tabIndex={0}
         onPointerEnter={() => setHeld(true)}
@@ -159,17 +161,39 @@ function CurvedCarousel() {
           }
         }}
         onPointerDown={(e) => {
+          if (e.button !== 0) return;
           setPlaying(false);
-          start.current = e.clientX;
+          start.current = { x: e.clientX, position: current.current, lastX: e.clientX, time: performance.now(), velocity: 0, id: e.pointerId };
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
+        onPointerMove={(e) => {
+          const drag = start.current;
+          if (!drag || drag.id !== e.pointerId) return;
+          const style = getComputedStyle(e.currentTarget);
+          const card = e.currentTarget.querySelector<HTMLElement>(".arc-card");
+          const stride = (card?.offsetWidth ?? 300) + (parseFloat(style.columnGap) || 18);
+          const time = performance.now();
+          drag.velocity = (e.clientX - drag.lastX) / Math.max(time - drag.time, 1);
+          drag.lastX = e.clientX;
+          drag.time = time;
+          current.current = drag.position - (e.clientX - drag.x) / stride;
+          target.current = current.current;
+          setPosition(current.current);
+        }}
         onPointerUp={(e) => {
-          if (start.current === null) return;
-          const delta = e.clientX - start.current;
-          if (Math.abs(delta) > 60) move(delta > 0 ? -1 : 1);
+          const drag = start.current;
+          if (!drag || drag.id !== e.pointerId) return;
+          const recentVelocity = performance.now() - drag.time < 100 ? drag.velocity : 0;
+          target.current = Math.round(current.current - Math.max(-0.7, Math.min(0.7, recentVelocity * 0.25)));
           start.current = null;
+          e.currentTarget.releasePointerCapture(e.pointerId);
         }}
         onPointerCancel={() => {
+          start.current = null;
+          target.current = Math.round(current.current);
+        }}
+        onLostPointerCapture={() => {
+          if (start.current) target.current = Math.round(current.current);
           start.current = null;
         }}
       >
@@ -187,6 +211,7 @@ function CurvedCarousel() {
               style={
                 {
                   "--arc-offset": distance,
+                  "--arc-bend": Math.min(Math.abs(distance), 2.6),
                   opacity: 1,
                 } as CSSProperties
               }
@@ -284,10 +309,17 @@ function WorkingPhotoDeck() {
   const [active, setActive] = useState(0);
   const [drag, setDrag] = useState({ x: 0, y: 0, moving: false });
   const origin = useRef<{ x: number; y: number; id: number } | null>(null);
+  const badge = useRef<HTMLSpanElement>(null);
   const cycle = () => setActive((n) => (n + 1) % workingPhotos.length);
   return (
     <div className="execution-image photo-stack" aria-label="Our way of working photo deck">
-      <div className="deck-cards">
+      <div className="deck-cards"
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse" || !badge.current) return;
+          const bounds = e.currentTarget.getBoundingClientRect();
+          badge.current.style.transform = `translate3d(${e.clientX - bounds.left + 18}px, ${e.clientY - bounds.top + 18}px, 0)`;
+        }}
+      >
         {workingPhotos.map((photo, i) => {
           const position = (i - active + workingPhotos.length) % workingPhotos.length;
           const top = position === 0;
@@ -343,6 +375,7 @@ function WorkingPhotoDeck() {
             </div>
           );
         })}
+        <span className="drag-badge" ref={badge} aria-hidden="true">{drag.moving ? "Release" : "Drag me"}</span>
       </div>
       <div className="deck-controls">
         <span>Drag a photo to explore</span>
